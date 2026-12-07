@@ -171,7 +171,12 @@
         .status-dot { width: 8px; height: 8px; background-color: var(--accent-soft); border-radius: 50%; box-shadow: 0 0 10px var(--accent-soft); animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 149, 63, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 149, 63, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 149, 63, 0); } }
         .hero-content h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(48px, 6vw, 64px); font-weight: 800; text-transform: uppercase; line-height: 1.1; margin-bottom: 15px; letter-spacing: -1px; }
-        .hero-content h1 span { background: linear-gradient(90deg, var(--accent-light) 0%, var(--accent-soft) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+        .hero-content h1 span {
+    background: linear-gradient(90deg, #ff953f 0%, #ff5e00 100%); /* Đã đổi màu đậm hơn */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
         .hero-content h2 { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 500; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
         .hero-content h2::before { content: ''; width: 30px; height: 2px; background: var(--accent-soft); }
         .hero-content p { color: var(--text-muted); font-size: 16px; margin-bottom: 30px; max-width: 520px; border-left: 2px solid var(--accent-soft); padding-left: 20px; }
@@ -594,8 +599,12 @@
             </div>
 
             <div class="hero-visual reveal delay-1 active">
-                <div class="arch-container">
-                    <img src="./HLDT STUDIO _ Interior Designer_files/photo-1507003211169-0a1dd7228f2d" alt="Avatar">
+               <div class="arch-container">
+    <!-- Thêm input ẩn và label bao quanh ảnh -->
+    <input type="file" id="mainAvatarInput" accept="image/*" style="display: none;" onchange="changeMainAvatar(event)">
+    <label for="mainAvatarInput" style="cursor: pointer; display: block; width: 100%; height: 100%;">
+        <img id="mainAvatarImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+    </label>
                     
                     <div class="glass-card card-1">
                         <div class="glass-icon">
@@ -988,6 +997,28 @@
     <script>
         // --- DATA DEFAULT ---
         const defaultProjectsData = {
+                    // Hàm đổi ảnh Avatar
+        function changeMainAvatar(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Img = e.target.result;
+                    document.getElementById('mainAvatarImg').src = base64Img;
+                    // Lưu vào bộ nhớ tạm để không mất khi F5 (tùy chọn)
+                    localStorage.setItem('hltd_main_avatar', base64Img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Load lại ảnh Avatar nếu đã từng đổi
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedAvatar = localStorage.getItem('hltd_main_avatar');
+            if(savedAvatar) {
+                document.getElementById('mainAvatarImg').src = savedAvatar;
+            }
+        });
             'proj-1': {
                 vi: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Chị Nguyễn (Quận 2)", context: "Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gian sống mang phong cách tối giản (Minimalism) nhưng vẫn phải đảm bảo tối đa công năng lưu trữ cho gia đình 3 người. Thử thách lớn nhất là làm sao để không gian không bị bí bách và hệ thống chiếu sáng phải thực sự hợp lý.", solution: "Dỡ bỏ một số vách ngăn không cần thiết để tạo không gian mở cho phòng khách và bếp. Hệ thống tủ âm tường được triển khai chi tiết đến từng cm (ft out) để đảm bảo độ chính xác tuyệt đối khi thi công. Bản vẽ kỹ thuật bao gồm: Mặt bằng bố trí nội thất, Mặt bằng trần/điện, và chi tiết các hệ tủ.", concept: "Sự tối giản không có nghĩa là nhàm chán. Concept 'Warm Minimalism' tập trung vào việc sử dụng các vật liệu tự nhiên (gỗ sồi, đá mờ) kết hợp với ánh sáng vàng ấm để tạo ra một không gian nghỉ ngơi ấm cúng, thư giãn nhưng vẫn đầy tinh tế.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
                 en: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Ms. Nguyen (District 2)", context: "The client owns a modest 65sqm two-bedroom apartment and desires a minimalist living space that maximizes storage for a family of three. The biggest challenge was avoiding a cramped feeling while ensuring a highly logical lighting system.", solution: "Removed unnecessary partitions to create an open space for the living room and kitchen. The built-in cabinet system was detailed down to the centimeter (ft out) to ensure absolute accuracy during construction. The technical drawings include: Furniture layout plan, Ceiling/Electrical plan, and Cabinet details.", concept: "Minimalism doesn't mean boring. The 'Warm Minimalism' concept focuses on using natural materials (oak wood, matte stone) combined with warm yellow lighting to create a cozy, relaxing, yet sophisticated resting space.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
