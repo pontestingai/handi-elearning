@@ -995,9 +995,7 @@
     <template id="cv-template"></template>
 
     <script>
-        // --- DATA DEFAULT ---
-        const defaultProjectsData = {
-                    // Hàm đổi ảnh Avatar
+         // Hàm đổi ảnh Avatar
         function changeMainAvatar(event) {
             const file = event.target.files[0];
             if (file) {
@@ -1005,7 +1003,6 @@
                 reader.onload = function(e) {
                     const base64Img = e.target.result;
                     document.getElementById('mainAvatarImg').src = base64Img;
-                    // Lưu vào bộ nhớ tạm để không mất khi F5 (tùy chọn)
                     localStorage.setItem('hltd_main_avatar', base64Img);
                 };
                 reader.readAsDataURL(file);
@@ -1019,6 +1016,9 @@
                 document.getElementById('mainAvatarImg').src = savedAvatar;
             }
         });
+        // --- DATA DEFAULT ---
+        const defaultProjectsData = {
+                   
             'proj-1': {
                 vi: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Chị Nguyễn (Quận 2)", context: "Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gian sống mang phong cách tối giản (Minimalism) nhưng vẫn phải đảm bảo tối đa công năng lưu trữ cho gia đình 3 người. Thử thách lớn nhất là làm sao để không gian không bị bí bách và hệ thống chiếu sáng phải thực sự hợp lý.", solution: "Dỡ bỏ một số vách ngăn không cần thiết để tạo không gian mở cho phòng khách và bếp. Hệ thống tủ âm tường được triển khai chi tiết đến từng cm (ft out) để đảm bảo độ chính xác tuyệt đối khi thi công. Bản vẽ kỹ thuật bao gồm: Mặt bằng bố trí nội thất, Mặt bằng trần/điện, và chi tiết các hệ tủ.", concept: "Sự tối giản không có nghĩa là nhàm chán. Concept 'Warm Minimalism' tập trung vào việc sử dụng các vật liệu tự nhiên (gỗ sồi, đá mờ) kết hợp với ánh sáng vàng ấm để tạo ra một không gian nghỉ ngơi ấm cúng, thư giãn nhưng vẫn đầy tinh tế.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
                 en: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Ms. Nguyen (District 2)", context: "The client owns a modest 65sqm two-bedroom apartment and desires a minimalist living space that maximizes storage for a family of three. The biggest challenge was avoiding a cramped feeling while ensuring a highly logical lighting system.", solution: "Removed unnecessary partitions to create an open space for the living room and kitchen. The built-in cabinet system was detailed down to the centimeter (ft out) to ensure absolute accuracy during construction. The technical drawings include: Furniture layout plan, Ceiling/Electrical plan, and Cabinet details.", concept: "Minimalism doesn't mean boring. The 'Warm Minimalism' concept focuses on using natural materials (oak wood, matte stone) combined with warm yellow lighting to create a cozy, relaxing, yet sophisticated resting space.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
