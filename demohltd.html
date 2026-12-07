@@ -995,27 +995,7 @@
     <template id="cv-template"></template>
 
     <script>
-         // Hàm đổi ảnh Avatar
-        function changeMainAvatar(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const base64Img = e.target.result;
-                    document.getElementById('mainAvatarImg').src = base64Img;
-                    localStorage.setItem('hltd_main_avatar', base64Img);
-                };
-                reader.readAsDataURL(file);
-            }
-        }
         
-        // Load lại ảnh Avatar nếu đã từng đổi
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedAvatar = localStorage.getItem('hltd_main_avatar');
-            if(savedAvatar) {
-                document.getElementById('mainAvatarImg').src = savedAvatar;
-            }
-        });
         // --- DATA DEFAULT ---
         const defaultProjectsData = {
                    
