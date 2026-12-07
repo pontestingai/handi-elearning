@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<!-- saved from url=(0060)file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html -->
-<html lang="vi" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HLDT STUDIO | Interior Designer</title>
-    
     <script>
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
     </script>
-
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
-
         * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
         :root {
             --bg-base: #0a0a0a; --bg-card: #141414; --bg-nav: rgba(10, 10, 10, 0.85);
             --bg-fab: rgba(20, 20, 20, 0.85); --glass-bg: rgba(20, 20, 20, 0.6);
             --text-main: #f5f5f5; --text-muted: #999999; --border-color: #2a2a2a;
             --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            --accent-main: #ff953f; --accent-light: #FFE0B2; --accent-soft: #ff953f;      
+            --accent-main: #ff953f; --accent-light: #FFE0B2; --accent-soft: #ff953f;
             --accent-glow: rgba(255, 149, 63, 0.15);
             --accent-grad: linear-gradient(135deg, #ff953f 0%, #ffb86c 50%, #FFE0B2 100%);
             --grid-color: rgba(255, 255, 255, 0.02); --timeline-line: #333333;
             --form-bg: #050505; --modal-backdrop: rgba(0, 0, 0, 0.95);
             --footer-bg: #050505; --cluster-bg: #0d0d0d; --hover-bg: rgba(255, 255, 255, 0.05);
         }
-
         [data-theme="light"] {
             --bg-base: #ffffff; --bg-card: #f8f9fa; --bg-nav: rgba(255, 255, 255, 0.85);
             --bg-fab: rgba(255, 255, 255, 0.9); --glass-bg: rgba(255, 255, 255, 0.7);
@@ -38,74 +33,43 @@
             --form-bg: #ffffff; --modal-backdrop: rgba(255, 255, 255, 0.95);
             --footer-bg: #f0f0f0; --cluster-bg: #f8f9fa; --hover-bg: rgba(0, 0, 0, 0.03);
         }
-
         body {
             font-family: 'Inter', sans-serif; background-color: var(--bg-base); color: var(--text-main);
             font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 100% 0%, var(--accent-glow) 0%, transparent 40%),
+            background-image: radial-gradient(circle at 100% 0%, var(--accent-glow) 0%, transparent 40%),
                 radial-gradient(circle at 0% 100%, var(--accent-glow) 0%, transparent 40%),
                 linear-gradient(var(--grid-color) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-            background-attachment: fixed;
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px; background-attachment: fixed;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
-
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
-
-        /* --- EDIT MODE STYLES --- */
         [contenteditable="true"]:hover { outline: 1px dashed var(--accent-soft); outline-offset: 2px; cursor: text; }
         [contenteditable="true"]:focus { outline: 2px solid var(--accent-soft); background: var(--hover-bg); border-radius: 4px; }
 
-        /* --- FLOATING ACTION BUTTONS (FAB) --- */
         .fab-container { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 9990; }
-        .fab-btn {
-            width: 54px; height: 54px; border-radius: 50%; background: var(--bg-fab);
-            border: 1px solid var(--border-color); color: var(--text-main);
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.3s ease;
-            backdrop-filter: blur(10px); text-decoration: none;
-        }
+        .fab-btn { width: 54px; height: 54px; border-radius: 50%; background: var(--bg-fab); border: 1px solid var(--border-color); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.3s ease; backdrop-filter: blur(10px); text-decoration: none; }
         .fab-btn:hover { background: var(--accent-soft); color: #000; border-color: var(--accent-soft); transform: translateY(-5px) scale(1.05); box-shadow: 0 8px 25px var(--accent-glow); }
         .fab-btn svg { width: 22px; height: 22px; }
 
-        /* --- EDIT PANEL TOGGLE --- */
         .edit-controls { position: fixed; bottom: 30px; left: 30px; z-index: 9990; display: flex; gap: 15px; }
-        .edit-toggle-btn {
-            background: var(--bg-fab); border: 1px solid var(--border-color); color: var(--text-main);
-            padding: 12px 20px; border-radius: 30px; font-family: 'Montserrat', sans-serif; font-weight: 600;
-            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); backdrop-filter: blur(10px);
-            display: flex; align-items: center; gap: 10px; transition: all 0.3s;
-        }
+        .edit-toggle-btn { background: var(--bg-fab); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 20px; border-radius: 30px; font-family: 'Montserrat', sans-serif; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
         .edit-toggle-btn.active { background: var(--accent-soft); color: #000; border-color: var(--accent-soft); }
         .edit-toggle-btn svg { width: 18px; height: 18px; }
 
-        /* --- ADMIN SIDEBAR --- */
-        .admin-sidebar {
-            position: fixed; top: 0; right: -450px; width: 450px; height: 100vh;
-            background: var(--bg-card); border-left: 1px solid var(--border-color);
-            z-index: 10000; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-        }
+        .admin-sidebar { position: fixed; top: 0; right: -450px; width: 450px; height: 100vh; background: var(--bg-card); border-left: 1px solid var(--border-color); z-index: 10000; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.5); }
         .admin-sidebar.open { right: 0; }
         .admin-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
         .admin-header h3 { font-family: 'Montserrat', sans-serif; font-size: 18px; color: var(--accent-soft); }
         .admin-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 24px; }
         .admin-close:hover { color: var(--accent-soft); }
         .admin-content { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 20px; }
-        
         .admin-group { display: flex; flex-direction: column; gap: 8px; }
         .admin-group label { font-size: 12px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
-        .admin-group input, .admin-group textarea, .admin-group select {
-            width: 100%; padding: 10px; background: var(--form-bg); border: 1px solid var(--border-color);
-            border-radius: 6px; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 14px;
-        }
+        .admin-group input, .admin-group textarea, .admin-group select { width: 100%; padding: 10px; background: var(--form-bg); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 14px; }
         .admin-group textarea { resize: vertical; min-height: 80px; }
-        
         .admin-section-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-main); margin-top: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
-        
         .img-list-item { display: flex; gap: 10px; align-items: center; background: var(--hover-bg); padding: 5px; border-radius: 6px; margin-bottom: 5px; }
         .img-list-item img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
         .img-list-item input { flex: 1; padding: 5px; font-size: 12px; }
@@ -113,16 +77,9 @@
         .btn-add { background: var(--accent-soft); color: #000; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; margin-top: 5px; }
         .btn-upload { background: #0078D7; color: #fff; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
 
-        /* --- MINIMALIST LEFT TIMELINE --- */
         .side-nav-minimal { position: fixed; left: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; z-index: 1000; }
-        .side-nav-minimal a {
-            position: relative; display: flex; align-items: center; padding: 28px 0;
-            text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
-            color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; transition: all 0.4s ease; cursor: pointer;
-        }
-        .side-nav-minimal a::before, .side-nav-minimal a::after {
-            content: ''; position: absolute; left: 0; width: 1px; background: var(--timeline-line); transition: all 0.4s ease;
-        }
+        .side-nav-minimal a { position: relative; display: flex; align-items: center; padding: 28px 0; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; transition: all 0.4s ease; cursor: pointer; }
+        .side-nav-minimal a::before, .side-nav-minimal a::after { content: ''; position: absolute; left: 0; width: 1px; background: var(--timeline-line); transition: all 0.4s ease; }
         .side-nav-minimal a::before { top: 0; height: 28px; }
         .side-nav-minimal a::after { bottom: 0; height: 28px; }
         .side-nav-minimal a span { background: var(--bg-base); padding-left: 15px; position: relative; z-index: 2; transition: all 0.3s; }
@@ -131,11 +88,7 @@
         .side-nav-minimal a:hover { color: var(--text-main); }
         @media (max-width: 1200px) { .side-nav-minimal { display: none; } }
 
-        /* --- TOP NAVIGATION --- */
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%; background: var(--bg-nav);
-            backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border-color);
-        }
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: var(--bg-nav); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border-color); }
         .nav-container { max-width: 1300px; margin: 0 auto; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
         .logo { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
         .logo span { background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -144,39 +97,29 @@
         .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-muted); transition: color 0.3s; }
         .nav-links a:hover { color: var(--accent-soft); }
         .lang-switcher { display: flex; gap: 5px; background: var(--hover-bg); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); }
-        .lang-btn {
-            background: transparent; border: none; color: var(--text-muted); padding: 4px 10px;
-            border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Montserrat', sans-serif;
-        }
+        .lang-btn { background: transparent; border: none; color: var(--text-muted); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Montserrat', sans-serif; }
         .lang-btn:hover { color: var(--text-main); }
         .lang-btn.active { background: var(--accent-soft); color: #000; }
 
-        /* --- MAIN CONTAINER --- */
         .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
         .section-padding { padding: 90px 0; }
-        .section-title {
-            font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700;
-            text-transform: uppercase; margin-bottom: 35px; display: flex; align-items: center;
-        }
+        .section-title { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; text-transform: uppercase; margin-bottom: 35px; display: flex; align-items: center; }
         .section-title::before { content: ''; display: inline-block; width: 14px; height: 14px; background: var(--accent-soft); border-radius: 50%; margin-right: 15px; box-shadow: 0 0 10px var(--accent-soft); }
 
-        /* --- HERO SECTION --- */
         .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-top: 140px; padding-bottom: 70px; position: relative; }
         .hero-content { flex: 1; max-width: 600px; position: relative; z-index: 2; }
-        .status-badge {
-            display: inline-flex; align-items: center; gap: 8px; background: var(--accent-glow);
-            border: 1px solid rgba(255, 149, 63, 0.3); padding: 8px 16px; border-radius: 20px;
-            font-size: 12px; font-weight: 600; color: var(--accent-soft); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px;
-        }
+        .status-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-glow); border: 1px solid rgba(255, 149, 63, 0.3); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--accent-soft); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
         .status-dot { width: 8px; height: 8px; background-color: var(--accent-soft); border-radius: 50%; box-shadow: 0 0 10px var(--accent-soft); animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 149, 63, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 149, 63, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 149, 63, 0); } }
         .hero-content h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(48px, 6vw, 64px); font-weight: 800; text-transform: uppercase; line-height: 1.1; margin-bottom: 15px; letter-spacing: -1px; }
+        /* === FIX 1: CHỮ "TRIỆU DĨ" ĐẬM, RÕ NÉT === */
         .hero-content h1 span {
-    background: linear-gradient(90deg, #ff953f 0%, #ff5e00 100%); /* Đã đổi màu đậm hơn */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: block;
-}
+            background: linear-gradient(90deg, #ff953f 0%, #ff6b1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(255, 107, 26, 0.35));
+        }
         .hero-content h2 { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 500; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
         .hero-content h2::before { content: ''; width: 30px; height: 2px; background: var(--accent-soft); }
         .hero-content p { color: var(--text-muted); font-size: 16px; margin-bottom: 30px; max-width: 520px; border-left: 2px solid var(--accent-soft); padding-left: 20px; }
@@ -204,7 +147,6 @@
         .glass-text h4 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
         .glass-text p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
 
-        /* --- ABOUT & EXPERIENCE GRIDS --- */
         .grid-container { display: grid; grid-template-columns: repeat(12, 1fr); gap: 25px; }
         .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px; position: relative; box-shadow: var(--card-shadow); transition: transform 0.3s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s; z-index: 1; }
         .card:hover { border-color: rgba(255, 149, 63, 0.5); transform: translateY(-5px); }
@@ -230,15 +172,14 @@
         .timeline-desc li { font-size: 15px; color: var(--text-muted); margin-bottom: 6px; position: relative; padding-left: 15px; }
         .timeline-desc li::before { content: "-"; position: absolute; left: 0; color: var(--accent-soft); }
 
-        /* --- CLUSTER: PROCESS + CONTACT --- */
         .cluster-section { position: relative; padding: 100px 0; margin-top: 50px; background-color: var(--cluster-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); overflow: hidden; box-shadow: inset 0 0 150px var(--accent-glow); }
         .cluster-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%); pointer-events: none; z-index: 0; }
-        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 80px; position: relative; z-index: 1;}
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 80px; position: relative; z-index: 1; }
         .process-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; position: relative; transition: all 0.3s; box-shadow: var(--card-shadow); }
         .process-card:hover { border-color: var(--accent-soft); transform: translateY(-5px); box-shadow: 0 10px 25px var(--accent-glow); }
         .process-number { width: 36px; height: 36px; background: var(--accent-soft); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 20px; box-shadow: 0 0 15px var(--accent-glow); }
         .process-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-        .process-time { font-size: 13px; color: var(--accent-soft); font-weight: 600; margin-bottom: 15px; display: block; text-transform: uppercase;}
+        .process-time { font-size: 13px; color: var(--accent-soft); font-weight: 600; margin-bottom: 15px; display: block; text-transform: uppercase; }
         .process-desc { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
         .contact-split-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; overflow: hidden; position: relative; z-index: 1; box-shadow: var(--card-shadow); }
         .contact-info-side { padding: 70px 60px; display: flex; flex-direction: column; justify-content: center; position: relative; border-right: 1px solid var(--border-color); }
@@ -256,21 +197,20 @@
         .contact-form-side h3 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 30px; }
         .contact-form { display: flex; flex-direction: column; gap: 25px; }
         .form-group { display: flex; flex-direction: column; gap: 10px; }
-        .form-group label { font-size: 14px; color: var(--text-muted); margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+        .form-group label { font-size: 14px; color: var(--text-muted); margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
         .form-group input, .form-group textarea { width: 100%; padding: 16px; background: var(--form-bg); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 15px; transition: all 0.3s; outline: none; }
         .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-glow); }
         .form-group textarea { resize: vertical; min-height: 120px; }
         .btn-submit { background: var(--accent-grad); color: #000; border: none; padding: 18px; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
         .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--accent-glow); }
 
-        /* --- PORTFOLIO SECTION --- */
         .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
         .project-card { background: transparent; position: relative; display: flex; flex-direction: column; cursor: pointer; }
         .project-img { width: 100%; height: 420px; overflow: hidden; border-radius: 16px; position: relative; border: 1px solid var(--border-color); }
         .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; filter: grayscale(20%); }
         .project-card:hover .project-img img { transform: scale(1.05); filter: grayscale(0%); }
-        .project-info { padding: 25px 0 0 0; flex: 1; display: flex; flex-direction: column; border-bottom: 1px solid var(--border-color); padding-bottom: 25px;}
-        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px;}
+        .project-info { padding: 25px 0 0 0; flex: 1; display: flex; flex-direction: column; border-bottom: 1px solid var(--border-color); padding-bottom: 25px; }
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
         .project-title { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 700; color: var(--text-main); flex: 1; }
         .project-cat { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-soft); background-color: var(--hover-bg); border: 1px solid var(--border-color); padding: 6px 14px; border-radius: 20px; display: inline-block; white-space: nowrap; }
         .project-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 25px; }
@@ -279,7 +219,6 @@
         .project-card:hover .btn-showreel { color: var(--accent-soft); }
         .project-card:hover .btn-showreel svg { transform: translateX(5px); }
 
-        /* --- FOOTER --- */
         .main-footer { background-color: var(--footer-bg); border-top: 1px solid var(--border-color); padding: 60px 0 25px; }
         .footer-container { max-width: 1300px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 50px; margin-bottom: 50px; }
         .footer-brand h3 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
@@ -303,14 +242,12 @@
         .footer-bottom a { color: var(--accent-soft); font-weight: 600; transition: color 0.3s; }
         .footer-bottom a:hover { color: var(--text-main); }
 
-        /* --- MODALS (PROJECT & CV) --- */
         .project-modal, .cv-modal { width: 100vw; height: 100vh; max-width: 100%; max-height: 100vh; background: var(--bg-base); border: none; border-radius: 0; color: var(--text-main); padding: 0; margin: 0; overflow-y: auto; position: fixed; top: 0; left: 0; box-shadow: none; opacity: 0; transition: opacity 0.3s ease, display 0.3s allow-discrete; }
         .project-modal[open], .cv-modal[open] { opacity: 1; }
         @starting-style { .project-modal[open], .cv-modal[open] { opacity: 0; } }
         .project-modal::backdrop, .cv-modal::backdrop { background: var(--modal-backdrop); backdrop-filter: blur(10px); }
         .modal-close-btn { position: fixed; top: 25px; right: 35px; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; transition: all 0.3s; box-shadow: var(--card-shadow); }
         .modal-close-btn:hover { background: var(--accent-soft); color: #000; transform: rotate(90deg); }
-        
         .modal-hero { width: 100%; height: 55vh; overflow: hidden; position: relative; }
         .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
         .modal-hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--bg-base), transparent); }
@@ -318,11 +255,11 @@
         .modal-header-text { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 40px; }
         .modal-cat { font-size: 15px; font-weight: 700; color: var(--accent-soft); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; display: block; }
         .modal-body h2 { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
-        .modal-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; background: var(--hover-bg); padding: 25px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 50px;}
-        .modal-meta div p:first-child { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; font-weight: 600;}
+        .modal-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; background: var(--hover-bg); padding: 25px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 50px; }
+        .modal-meta div p:first-child { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; font-weight: 600; }
         .modal-meta div p:last-child { font-weight: 700; color: var(--text-main); font-size: 16px; }
         .modal-text-section { margin-bottom: 50px; }
-        .modal-text-section h3 { font-family: 'Montserrat', sans-serif; font-size: 26px; margin-bottom: 20px; color: var(--accent-soft); display: flex; align-items: center; gap: 12px;}
+        .modal-text-section h3 { font-family: 'Montserrat', sans-serif; font-size: 26px; margin-bottom: 20px; color: var(--accent-soft); display: flex; align-items: center; gap: 12px; }
         .modal-text-section h3::before { content: ''; width: 10px; height: 10px; background: var(--accent-soft); border-radius: 50%; }
         .modal-text-section p { color: var(--text-muted); font-size: 16px; line-height: 1.8; text-align: justify; }
         .modal-split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 50px; }
@@ -363,7 +300,6 @@
         .slide-nav.next { right: 25px; }
         .slide-counter { position: absolute; bottom: 20px; right: 25px; background: rgba(0,0,0,0.8); color: #fff; padding: 6px 15px; border-radius: 20px; font-size: 14px; z-index: 10; border: 1px solid rgba(255,255,255,0.2); }
 
-        /* CV MODAL */
         .cv-modal-content { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; padding: 40px; }
         .cv-iframe { width: 100%; max-width: 1000px; height: 100%; border: 1px solid var(--border-color); border-radius: 12px; background: #222; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 
@@ -387,7 +323,6 @@
             .cv-modal-content { padding: 15px; }
             .admin-sidebar { width: 100%; right: -100%; }
         }
-
         @media (max-width: 768px) {
             .container { padding: 0 25px; }
             .about-card, .contact-card, .skills-card, .lang-card, .soft-card { grid-column: span 12; }
@@ -420,7 +355,10 @@
 
     <!-- EDIT CONTROLS -->
     <div class="edit-controls">
-        <button class="edit-toggle-btn" id="toggleEditBtn" onclick="toggleEditMode()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Bật chế độ Sửa Text</button>
+        <button class="edit-toggle-btn" id="toggleEditBtn" onclick="toggleEditMode()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Bật chế độ Sửa Text
+        </button>
         <button class="edit-toggle-btn" onclick="toggleAdminSidebar()" style="background: var(--accent-soft); color: #000; border-color: var(--accent-soft);">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
             Quản lý Dự án
@@ -431,9 +369,21 @@
     <div class="admin-sidebar" id="adminSidebar">
         <div class="admin-header">
             <h3>CMS - Quản lý Dự án</h3>
-            <button class="admin-close" onclick="toggleAdminSidebar()">×</button>
+            <button class="admin-close" onclick="toggleAdminSidebar()">&times;</button>
         </div>
         <div class="admin-content">
+
+            <!-- === FIX 2: UPLOAD AVATAR === -->
+            <div class="admin-section-title">Ảnh Đại Diện (Global)</div>
+            <div class="admin-group">
+                <label>Upload Avatar mới (hiển thị Hero + CV)</label>
+                <input type="file" id="adm_avatar_input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                <button class="btn-upload" onclick="document.getElementById('adm_avatar_input').click()">📤 Chọn ảnh Avatar</button>
+                <img id="adm_avatar_preview" src="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 6px; margin-top: 8px; display: none;">
+                <button class="btn-add" style="background:#ff3b00;color:#fff;margin-top:6px;" onclick="resetAvatar()">↺ Reset Avatar mặc định</button>
+            </div>
+
+            <div class="admin-section-title">Quản lý dự án</div>
             <div class="admin-group">
                 <label>Chọn dự án để sửa</label>
                 <select id="adminProjectSelect" onchange="loadAdminProjectData()">
@@ -451,7 +401,7 @@
             <div class="admin-group"><label>Năm</label><input type="text" id="adm_year"></div>
             <div class="admin-group"><label>Vai trò</label><input type="text" id="adm_role"></div>
             <div class="admin-group"><label>Phần mềm</label><input type="text" id="adm_soft"></div>
-            
+
             <div class="admin-section-title">Nội dung chi tiết</div>
             <div class="admin-group"><label>Bối cảnh</label><textarea id="adm_context"></textarea></div>
             <div class="admin-group"><label>Giải pháp</label><textarea id="adm_solution"></textarea></div>
@@ -459,56 +409,28 @@
 
             <div class="admin-section-title">Hình ảnh</div>
             <div class="admin-group">
-                <label>Ảnh Cover (Click để upload)</label>
+                <label>Ảnh Cover</label>
                 <input type="file" id="adm_cover_input" accept="image/*" style="display: none;" onchange="handleImageUpload(event, 'cover')">
                 <button class="btn-upload" onclick="document.getElementById('adm_cover_input').click()">Upload Ảnh Cover</button>
-                <img id="adm_cover_preview" src="./HLDT STUDIO _ Interior Designer_files/photo-1600210492486-724fe5c67fb0" style="width: 100%; height: 100px; object-fit: cover; border-radius: 6px; margin-top: 5px; display: block;">
+                <img id="adm_cover_preview" src="" style="width: 100%; height: 100px; object-fit: cover; border-radius: 6px; margin-top: 5px; display: none;">
             </div>
 
             <div class="admin-group">
-                <label>Moodboard (Thêm/Xóa ảnh)</label>
-                <div id="adm_moodboard_list"><div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1616486338812-3dadae4b4ace"><span style="flex:1; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ảnh 1</span><button class="btn-del" onclick="deleteMoodboard(0)">Xóa</button></div><div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1618221195710-dd6b41faaea6"><span style="flex:1; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ảnh 2</span><button class="btn-del" onclick="deleteMoodboard(1)">Xóa</button></div></div>
+                <label>Moodboard (Thêm/Xóa)</label>
+                <div id="adm_moodboard_list"></div>
                 <input type="file" id="adm_mood_input" accept="image/*" style="display: none;" onchange="handleImageUpload(event, 'moodboard')">
                 <button class="btn-add" onclick="document.getElementById('adm_mood_input').click()">+ Thêm ảnh Moodboard</button>
             </div>
 
             <div class="admin-group">
                 <label>Mặt bằng (Floor Plans)</label>
-                <div id="adm_floorplan_list"><div class="img-list-item">
-                    <img src="./HLDT STUDIO _ Interior Designer_files/photo-1503387762-592deb58ef4e">
-                    <input type="text" value="Mặt bằng nội thất" onchange="updateFloorPlanLabel(0, this.value)" placeholder="Tên mặt bằng...">
-                    <button class="btn-del" onclick="deleteFloorPlan(0)">Xóa</button>
-                </div><div class="img-list-item">
-                    <img src="./HLDT STUDIO _ Interior Designer_files/photo-1581094794329-c8112a89af12">
-                    <input type="text" value="Mặt bằng trần/điện" onchange="updateFloorPlanLabel(1, this.value)" placeholder="Tên mặt bằng...">
-                    <button class="btn-del" onclick="deleteFloorPlan(1)">Xóa</button>
-                </div><div class="img-list-item">
-                    <img src="./HLDT STUDIO _ Interior Designer_files/photo-1541888049877-768356592d4a">
-                    <input type="text" value="Chi tiết tủ bếp" onchange="updateFloorPlanLabel(2, this.value)" placeholder="Tên mặt bằng...">
-                    <button class="btn-del" onclick="deleteFloorPlan(2)">Xóa</button>
-                </div></div>
+                <div id="adm_floorplan_list"></div>
                 <button class="btn-add" onclick="addNewFloorPlan()">+ Thêm Mặt bằng mới</button>
             </div>
 
             <div class="admin-group">
                 <label>3D Render</label>
-                <div id="adm_render_spaces"><div style="margin-bottom: 15px; border: 1px solid rgb(68, 68, 68); padding: 10px; border-radius: 6px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <strong style="color:var(--accent-soft); font-size:13px;">Phòng Khách</strong>
-                        <button class="btn-del" style="background:transparent; border:1px solid #ff3b00;" onclick="deleteSpace('Phòng Khách')">Xóa không gian</button>
-                    </div>
-                    <div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1600210492486-724fe5c67fb0(1)"><span style="flex:1; font-size:12px;">Ảnh 1</span><button class="btn-del" onclick="deleteRenderImg('Phòng Khách', 0)">Xóa</button></div><div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1600607687920-4e2a09cf159d"><span style="flex:1; font-size:12px;">Ảnh 2</span><button class="btn-del" onclick="deleteRenderImg('Phòng Khách', 1)">Xóa</button></div>
-                    <input type="file" id="upload_Phòng Khách" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'render', 'Phòng Khách')">
-                    <button class="btn-add" style="width:100%;" onclick="document.getElementById('upload_Phòng Khách').click()">+ Thêm ảnh vào Phòng Khách</button>
-                </div><div style="margin-bottom: 15px; border: 1px solid rgb(68, 68, 68); padding: 10px; border-radius: 6px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <strong style="color:var(--accent-soft); font-size:13px;">Phòng Bếp</strong>
-                        <button class="btn-del" style="background:transparent; border:1px solid #ff3b00;" onclick="deleteSpace('Phòng Bếp')">Xóa không gian</button>
-                    </div>
-                    <div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1556912173-3bb406ef7e77"><span style="flex:1; font-size:12px;">Ảnh 1</span><button class="btn-del" onclick="deleteRenderImg('Phòng Bếp', 0)">Xóa</button></div><div class="img-list-item"><img src="./HLDT STUDIO _ Interior Designer_files/photo-1584622650111-993a426fbf0a"><span style="flex:1; font-size:12px;">Ảnh 2</span><button class="btn-del" onclick="deleteRenderImg('Phòng Bếp', 1)">Xóa</button></div>
-                    <input type="file" id="upload_Phòng Bếp" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'render', 'Phòng Bếp')">
-                    <button class="btn-add" style="width:100%;" onclick="document.getElementById('upload_Phòng Bếp').click()">+ Thêm ảnh vào Phòng Bếp</button>
-                </div></div>
+                <div id="adm_render_spaces"></div>
                 <button class="btn-add" onclick="addNewSpace()">+ Thêm Không gian mới</button>
             </div>
 
@@ -516,10 +438,10 @@
         </div>
     </div>
 
-    <!-- FLOATING ACTION BUTTONS (FAB) -->
+    <!-- FLOATING ACTION BUTTONS -->
     <div class="fab-container">
-        <button class="fab-btn" id="themeToggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
-            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <button class="fab-btn" id="themeToggle" onclick="toggleTheme()" title="Chuyển Sáng/Tối">
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
         <a href="tel:0969936404" class="fab-btn" title="Gọi Ngay">
@@ -533,50 +455,48 @@
         </button>
     </div>
 
-    <!-- MINIMALIST LEFT TIMELINE -->
+    <!-- SIDE NAV TIMELINE -->
     <div class="side-nav-minimal">
-        <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#home" class="active"><span>HOME</span></a>
-        <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#about" class=""><span>ABOUT</span></a>
-        <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#portfolio" class=""><span>PORTFOLIO</span></a>
-        <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#contact" class=""><span>CONTACT</span></a>
+        <a href="#home" class="active"><span>HOME</span></a>
+        <a href="#about"><span>ABOUT</span></a>
+        <a href="#portfolio"><span>PORTFOLIO</span></a>
+        <a href="#contact"><span>CONTACT</span></a>
     </div>
 
-    <!-- TOP NAVIGATION -->
+    <!-- TOP NAV -->
     <nav>
         <div class="nav-container">
             <div class="logo">HLTD <span>STUDIO</span></div>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#home" data-i18n="nav_home">Trang chủ</a>
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#about" data-i18n="nav_about">Giới thiệu</a>
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#portfolio" data-i18n="nav_port">Dự án</a>
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#contact" data-i18n="nav_contact">Liên hệ</a>
+                    <a href="#home" data-i18n="nav_home">Trang chủ</a>
+                    <a href="#about" data-i18n="nav_about">Giới thiệu</a>
+                    <a href="#portfolio" data-i18n="nav_port">Dự án</a>
+                    <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
                 </div>
                 <div class="lang-switcher">
-                    <button class="lang-btn active" onclick="changeLanguage('vi', this)">VIE</button>
-                    <button class="lang-btn" onclick="changeLanguage('en', this)">ENG</button>
-                    <button class="lang-btn" onclick="changeLanguage('zh', this)">CHN</button>
+                    <button class="lang-btn active" data-lang="vi" onclick="changeLanguage('vi', this)">VIE</button>
+                    <button class="lang-btn" data-lang="en" onclick="changeLanguage('en', this)">ENG</button>
+                    <button class="lang-btn" data-lang="zh" onclick="changeLanguage('zh', this)">CHN</button>
                 </div>
             </div>
         </div>
     </nav>
 
     <div class="container">
-        
-        <!-- HERO SECTION -->
+        <!-- HERO -->
         <section id="home" class="hero">
-            <div class="hero-content reveal active">
+            <div class="hero-content">
                 <div class="status-badge">
                     <span class="status-dot"></span>
-                    <span data-i18n="status_badge">SẴN SÀNG NHẬN CÔNG VIỆC</span>
+                    <span data-i18n="status_badge">Available for work</span>
                 </div>
                 <h1 data-i18n="hero_name">Huỳnh Lương <br><span>Triệu Dĩ</span></h1>
                 <h2 data-i18n="hero_title">Interior Drafter / Designer</h2>
                 <p data-i18n="hero_desc">Định hướng phát triển vững chắc trong lĩnh vực Thiết kế Nội thất, tập trung vào mảng <strong>Triển khai bản vẽ (ft out)</strong> mặt bằng và chi tiết. Sở hữu tư duy không gian tốt, sự tỉ mỉ trong kỹ thuật cùng khả năng ngoại ngữ.</p>
-                
                 <div class="action-group">
                     <div class="btn-group">
-                        <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#portfolio" class="btn btn-primary">
+                        <a href="#portfolio" class="btn btn-primary">
                             <span data-i18n="btn_view_port">Xem Portfolio</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
@@ -584,38 +504,30 @@
                             <span data-i18n="btn_view_cv">Xem CV</span>
                         </button>
                     </div>
-
                     <div class="quick-contact">
                         <a href="tel:0969936404" class="qc-item">
-                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path></svg>
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                             0969 936 404
                         </a>
                         <a href="mailto:huynhluongtrieudi@gmail.com" class="qc-item">
-                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                             <span data-i18n="btn_send_email">Gửi Email</span>
                         </a>
                     </div>
                 </div>
             </div>
-
-            <div class="hero-visual reveal delay-1 active">
-               <div class="arch-container">
-    <!-- Thêm input ẩn và label bao quanh ảnh -->
-    <input type="file" id="mainAvatarInput" accept="image/*" style="display: none;" onchange="changeMainAvatar(event)">
-    <label for="mainAvatarInput" style="cursor: pointer; display: block; width: 100%; height: 100%;">
-        <img id="mainAvatarImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
-    </label>
-                    
+            <div class="hero-visual">
+                <div class="arch-container">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Avatar" id="heroAvatar">
                     <div class="glass-card card-1">
                         <div class="glass-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff953f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff953f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                         </div>
                         <div class="glass-text">
                             <h4>AutoCAD</h4>
                             <p data-i18n="expert_level">Trình độ chuyên gia</p>
                         </div>
                     </div>
-
                     <div class="glass-card card-2">
                         <div class="glass-icon">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff953f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -629,30 +541,26 @@
             </div>
         </section>
 
-        <!-- ABOUT & EXPERIENCE SECTION -->
+        <!-- ABOUT -->
         <section id="about" class="section-padding">
-            <h2 class="section-title reveal active" data-i18n="sec_about_title">Về Bản Thân</h2>
+            <h2 class="section-title" data-i18n="sec_about_title">Về Bản Thân</h2>
             <div class="grid-container">
-                <div class="card about-card reveal active">
+                <div class="card about-card">
                     <div class="card-title" data-i18n="card_profile">Giới thiệu bản thân</div>
-                    <p style="color: var(--text-muted); font-size: 16px; line-height: 1.8;" data-i18n="profile_desc">
-                        Mong muốn mang nền tảng thực tế từ quản lý sản xuất và kiến thức chuyên môn để tạo ra những bản vẽ chính xác, tối ưu. Tôi luôn tìm tòi, học hỏi để cập nhật những xu hướng thiết kế mới nhất, kết hợp hài hòa giữa công năng sử dụng và tính thẩm mỹ.
-                    </p>
+                    <p style="color: var(--text-muted); font-size: 16px; line-height: 1.8;" data-i18n="profile_desc">Mong muốn mang nền tảng thực tế từ quản lý sản xuất và kiến thức chuyên môn để tạo ra những bản vẽ chính xác, tối ưu. Tôi luôn tìm tòi, học hỏi để cập nhật những xu hướng thiết kế mới nhất, kết hợp hài hòa giữa công năng sử dụng và tính thẩm mỹ.</p>
                 </div>
-
-                <div class="card contact-card reveal delay-1 active">
+                <div class="card contact-card">
                     <div class="card-title" data-i18n="card_basic_info">Thông tin cơ bản</div>
                     <div class="contact-item">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                         <span data-i18n="location">TP. Hồ Chí Minh</span>
                     </div>
                     <div class="contact-item">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path></svg>
-                        <span data-i18n="availability">Sẵn sàng làm việc Full-time / Remote</span>
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span data-i18n="availability">Sẵn sàng Full-time / Remote</span>
                     </div>
                 </div>
-
-                <div class="card skills-card reveal active">
+                <div class="card skills-card">
                     <div class="card-title" data-i18n="card_soft_skills">Kỹ năng phần mềm</div>
                     <div class="skill-tags">
                         <span class="skill-tag highlight">AutoCAD</span>
@@ -663,27 +571,23 @@
                         <span class="skill-tag">MS Office</span>
                     </div>
                 </div>
-
-                <div class="card lang-card reveal delay-1 active">
+                <div class="card lang-card">
                     <div class="card-title" data-i18n="card_lang">Ngoại ngữ</div>
                     <p style="color: var(--text-muted); margin-bottom: 10px; font-size: 15px;" data-i18n="lang_cn"><strong>Tiếng Trung:</strong> HSK 5</p>
                     <p style="color: var(--text-muted); font-size: 15px;" data-i18n="lang_en"><strong>Tiếng Anh:</strong> B1</p>
                 </div>
-
-                <div class="card soft-card reveal delay-2 active">
+                <div class="card soft-card">
                     <div class="card-title" data-i18n="card_soft_skills_2">Kỹ năng mềm</div>
                     <ul style="color: var(--text-muted); font-size: 15px;">
-                        <li style="margin-bottom: 8px;" data-i18n="soft_1">▹ Tư duy không gian &amp; Thẩm mỹ</li>
+                        <li style="margin-bottom: 8px;" data-i18n="soft_1">▹ Tư duy không gian & Thẩm mỹ</li>
                         <li style="margin-bottom: 8px;" data-i18n="soft_2">▹ Tỉ mỉ, cẩn thận trong chi tiết</li>
-                        <li style="margin-bottom: 8px;" data-i18n="soft_3">▹ Quản lý thời gian &amp; Tiến độ</li>
+                        <li style="margin-bottom: 8px;" data-i18n="soft_3">▹ Quản lý thời gian & Tiến độ</li>
                         <li data-i18n="soft_4">▹ Giao tiếp, thuyết trình tốt</li>
                     </ul>
                 </div>
             </div>
-            
-            <!-- TIMELINE -->
             <div class="grid-container" style="margin-top: 25px;">
-                <div class="card exp-card reveal active">
+                <div class="card exp-card">
                     <div class="timeline-grid">
                         <div>
                             <div class="card-title" style="margin-bottom: 25px;" data-i18n="card_work_exp">Kinh nghiệm làm việc</div>
@@ -693,7 +597,7 @@
                                     <div class="timeline-title" data-i18n="exp_1_title">Nhân viên phiên dịch hiện trường</div>
                                     <div class="timeline-subtitle" data-i18n="exp_1_comp">Công ty TNHH Nhựa Việt Nam</div>
                                     <ul class="timeline-desc">
-                                        <li data-i18n="exp_1_desc1">Phiên dịch chỉ đạo kỹ thuật của chủ quản cho công nhân, đảm bảo truyền đạt chính xác thông tin.</li>
+                                        <li data-i18n="exp_1_desc1">Phiên dịch chỉ đạo kỹ thuật của chủ quản cho công nhân, đảm bảo truyền đạt chính xác.</li>
                                         <li data-i18n="exp_1_desc2">Phụ giúp sắp xếp nhân lực và xử lý linh hoạt các vấn đề phát sinh tại hiện trường.</li>
                                     </ul>
                                 </div>
@@ -717,7 +621,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div>
                             <div class="card-title" style="margin-bottom: 25px;" data-i18n="card_edu">Học vấn</div>
                             <div class="timeline">
@@ -742,75 +645,15 @@
             </div>
         </section>
 
-        <!-- PORTFOLIO SECTION -->
+        <!-- PORTFOLIO -->
         <section id="portfolio" class="section-padding">
-            <h2 class="section-title reveal active" data-i18n="sec_port_title">Dự Án Tiêu Biểu</h2>
-            <div class="portfolio-grid" id="portfolioGrid"><div class="project-card reveal delay-0 active">
-                    <div class="project-img">
-                        <img src="./HLDT STUDIO _ Interior Designer_files/photo-1600210492486-724fe5c67fb0" alt="Modern Minimalist Apartment">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title" data-i18n="proj_1_title">Modern Minimalist Apartment</h3>
-                            <span class="project-cat" data-i18n="proj_1_cat">Residential / Ft Out</span>
-                        </div>
-                        <p class="project-desc" data-i18n="proj_1_desc">Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gi...</p>
-                        <span class="btn-showreel">
-                            <span data-i18n="btn_view_detail">Xem chi tiết</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </div>
-                </div><div class="project-card reveal delay-1 active">
-                    <div class="project-img">
-                        <img src="./HLDT STUDIO _ Interior Designer_files/photo-1600607687920-4e2a09cf159d(1)" alt="Luxury Living Space">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title" data-i18n="proj_2_title">Luxury Living Space</h3>
-                            <span class="project-cat" data-i18n="proj_2_cat">3D Render / Concept</span>
-                        </div>
-                        <p class="project-desc" data-i18n="proj_2_desc">Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gi...</p>
-                        <span class="btn-showreel">
-                            <span data-i18n="btn_view_detail">Xem chi tiết</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </div>
-                </div><div class="project-card reveal delay-0 active">
-                    <div class="project-img">
-                        <img src="./HLDT STUDIO _ Interior Designer_files/photo-1497366216548-37526070297c" alt="Co-working Space Layout">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title" data-i18n="proj_3_title">Co-working Space Layout</h3>
-                            <span class="project-cat" data-i18n="proj_3_cat">Commercial / Drafting</span>
-                        </div>
-                        <p class="project-desc" data-i18n="proj_3_desc">Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gi...</p>
-                        <span class="btn-showreel">
-                            <span data-i18n="btn_view_detail">Xem chi tiết</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </div>
-                </div><div class="project-card reveal delay-1 active">
-                    <div class="project-img">
-                        <img src="./HLDT STUDIO _ Interior Designer_files/photo-1556912173-3bb406ef7e77(1)" alt="Modular Kitchen Setup">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title" data-i18n="proj_4_title">Modular Kitchen Setup</h3>
-                            <span class="project-cat" data-i18n="proj_4_cat">Detail Drawing</span>
-                        </div>
-                        <p class="project-desc" data-i18n="proj_4_desc">Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gi...</p>
-                        <span class="btn-showreel">
-                            <span data-i18n="btn_view_detail">Xem chi tiết</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </div>
-                </div></div>
+            <h2 class="section-title" data-i18n="sec_port_title">Dự Án Tiêu Biểu</h2>
+            <div class="portfolio-grid" id="portfolioGrid"></div>
         </section>
     </div>
 
-    <!-- CLUSTER: PROCESS + CONTACT -->
-    <section id="contact" class="cluster-section reveal active">
+    <!-- CLUSTER -->
+    <section id="contact" class="cluster-section">
         <div class="container">
             <h2 class="section-title" data-i18n="process_title">Quy trình làm việc</h2>
             <div class="process-grid">
@@ -855,21 +698,20 @@
                         </a>
                     </div>
                 </div>
-
                 <div class="contact-form-side">
                     <h3 data-i18n="form_title">Hoặc để lại lời nhắn</h3>
                     <form class="contact-form" onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Tin nhắn đã được gửi (Demo).');">
                         <div class="form-group">
                             <label data-i18n="form_name">Họ và tên</label>
-                            <input type="text" placeholder="Nhập tên của bạn..." required="">
+                            <input type="text" placeholder="Nhập tên của bạn..." required>
                         </div>
                         <div class="form-group">
                             <label data-i18n="form_email">Email liên hệ</label>
-                            <input type="email" placeholder="Nhập email của bạn..." required="">
+                            <input type="email" placeholder="Nhập email của bạn..." required>
                         </div>
                         <div class="form-group">
                             <label data-i18n="form_msg">Lời nhắn</label>
-                            <textarea placeholder="Bạn muốn trao đổi về dự án gì?" required=""></textarea>
+                            <textarea placeholder="Bạn muốn trao đổi về dự án gì?" required></textarea>
                         </div>
                         <button type="submit" class="btn-submit" data-i18n="form_submit">Gửi Lời Nhắn</button>
                     </form>
@@ -885,33 +727,31 @@
                 <h3>HLTD <span>STUDIO</span></h3>
                 <p data-i18n="footer_brand_desc">Thiết kế không gian sống tối giản, tinh tế và tối ưu công năng.</p>
                 <div class="social-links">
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg></a>
-                    <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
+                    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+                    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
                 </div>
             </div>
-            
             <div class="footer-links">
                 <h4 data-i18n="footer_menu_1">Liên kết</h4>
                 <ul>
-                    <li><a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#home" data-i18n="nav_home">Trang chủ</a></li>
-                    <li><a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#about" data-i18n="nav_about">Giới thiệu</a></li>
-                    <li><a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#portfolio" data-i18n="nav_port">Dự án</a></li>
-                    <li><a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#contact" data-i18n="nav_contact">Liên hệ</a></li>
+                    <li><a href="#home" data-i18n="nav_home">Trang chủ</a></li>
+                    <li><a href="#about" data-i18n="nav_about">Giới thiệu</a></li>
+                    <li><a href="#portfolio" data-i18n="nav_port">Dự án</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
                 </ul>
             </div>
-
             <div class="footer-news">
                 <h4 data-i18n="footer_news_title">Đăng ký nhận tin</h4>
                 <p data-i18n="footer_news_desc">Nhận thông tin về các dự án mới và xu hướng thiết kế.</p>
                 <form class="newsletter-form" onsubmit="event.preventDefault();">
-                    <input type="email" placeholder="Email của bạn..." data-i18n-placeholder="footer_news_placeholder" required="">
+                    <input type="email" placeholder="Email của bạn..." data-i18n-placeholder="footer_news_placeholder" required>
                     <button type="submit" data-i18n="footer_news_btn">Gửi</button>
                 </form>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 <strong>HLDT STUDIO</strong>. Thiết kế bởi <a href="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html#" target="_blank">PONSTUDIO</a>.</span>
+            <span>&copy; 2026 <strong>HLDT STUDIO</strong>. Thiết kế bởi <a href="#" target="_blank">PONSTUDIO</a>.</span>
         </div>
     </footer>
 
@@ -920,7 +760,7 @@
         <button class="modal-close-btn" onclick="closeModal()" aria-label="Đóng">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-        <div class="modal-hero"><img id="modalHeroImg" src="file:///F:/DOWNLOAD/deepseek_html_20261207_5f16b2%20(1).html" alt="Project Cover"></div>
+        <div class="modal-hero"><img id="modalHeroImg" src="" alt="Project Cover"></div>
         <div class="modal-body">
             <div class="modal-header-text">
                 <span class="modal-cat" id="modalCat">Category</span>
@@ -933,7 +773,7 @@
                 <div><p data-i18n="modal_soft_label">Phần mềm</p><p id="modalSoft">AutoCAD</p></div>
             </div>
             <div class="modal-text-section">
-                <h3 data-i18n="modal_context_title">Bối cảnh &amp; Thử thách</h3>
+                <h3 data-i18n="modal_context_title">Bối cảnh & Thử thách</h3>
                 <p id="modalContext">...</p>
             </div>
             <div class="modal-text-section">
@@ -982,569 +822,982 @@
         </div>
     </dialog>
 
-    <!-- CV MODAL (LIGHTBOX FULL MÀN HÌNH) -->
+    <!-- CV MODAL -->
     <dialog id="cvModal" class="cv-modal">
         <button class="modal-close-btn" onclick="closeCVModal()" aria-label="Đóng">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
         <div class="cv-modal-content">
-            <iframe id="cvIframe" class="cv-iframe" src="./HLDT STUDIO _ Interior Designer_files/saved_resource.html"></iframe>
+            <iframe id="cvIframe" class="cv-iframe" src="about:blank"></iframe>
         </div>
     </dialog>
 
-    <template id="cv-template"></template>
+    <!-- CV TEMPLATE -->
+    <template id="cv-template">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg-base: #0a0a0a; --bg-card: #141414; --accent-main: #ff953f; --accent-light: #FFE0B2; --accent-soft: #ff953f; --accent-glow: rgba(255, 149, 63, 0.15); --accent-grad: linear-gradient(135deg, #ff953f 0%, #ffb86c 50%, #FFE0B2 100%); --text-main: #f5f5f5; --text-muted: #999999; --border-color: #2a2a2a; }
+html, body { font-family: 'Inter', sans-serif; background-color: #222; color: var(--text-main); font-size: 13px; line-height: 1.5; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.control-panel { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 9999; background: rgba(20,20,20,0.9); padding: 10px; border-radius: 12px; border: 1px solid var(--border-color); }
+.btn-control { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; }
+.btn-control.active { background: var(--accent-soft); color: #000; border-color: var(--accent-soft); }
+.btn-download { background: var(--accent-grad); color: #000; border: none; font-weight: 800; }
+.a4-page { width: 210mm; height: 297mm; background-color: var(--bg-base); background-image: radial-gradient(circle at 100% 0%, var(--accent-glow) 0%, transparent 40%), radial-gradient(circle at 0% 100%, var(--accent-glow) 0%, transparent 40%); padding: 15px; box-shadow: 0 0 30px rgba(0,0,0,0.9); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; outline: none; }
+.header-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; position: relative; flex-shrink: 0; }
+.header-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-grad); border-radius: 16px 16px 0 0; }
+.header-info h1 { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+/* === FIX: Chữ "Triệu Dĩ" trong CV cũng đậm === */
+.header-info h1 span { background: linear-gradient(90deg, #ff953f 0%, #ff6b1a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header-info h2 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 500; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+.contact-item { display: flex; align-items: center; color: #ccc; }
+.contact-item svg { width: 14px; height: 14px; fill: var(--accent-soft); margin-right: 8px; }
+.avatar-box { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); padding: 3px; flex-shrink: 0; overflow: hidden; }
+.avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(100%) contrast(1.1); }
+.grid-container { display: grid; grid-template-columns: 4fr 7fr; gap: 12px; flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; }
+.card-title { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; display: flex; align-items: center; color: var(--accent-soft); }
+.card-title::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--accent-soft); border-radius: 50%; margin-right: 8px; }
+.objective-text { font-size: 12px; color: #bbb; text-align: justify; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag { background-color: rgba(255,149,63,0.05); color: #ddd; border: 1px solid rgba(255,149,63,0.2); padding: 4px 10px; border-radius: 6px; font-size: 11px; }
+.skill-tag.highlight { background-color: var(--accent-soft); color: #fff; font-weight: 600; border: none; }
+.list-item { margin-bottom: 8px; font-size: 12px; color: #bbb; position: relative; padding-left: 15px; }
+.list-item::before { content: "▹"; position: absolute; left: 0; color: var(--accent-light); }
+.exp-item, .edu-item { margin-bottom: 14px; }
+.exp-item:last-child, .edu-item:last-child { margin-bottom: 0; }
+.exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+.exp-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--text-main); }
+.exp-company { font-weight: 500; color: var(--accent-light); font-size: 13px; margin-bottom: 5px; }
+.exp-date { font-size: 11px; font-weight: 600; color: var(--text-muted); background: #1a1a1a; padding: 2px 8px; border-radius: 4px; border: 1px solid #333; }
+.exp-desc { list-style: none; padding-left: 0; }
+.exp-desc li { font-size: 12px; color: #aaa; margin-bottom: 4px; position: relative; padding-left: 12px; }
+.exp-desc li::before { content: "-"; position: absolute; left: 0; color: var(--accent-soft); }
+.divider { height: 1px; background: linear-gradient(90deg, var(--border-color), transparent); margin: 12px 0; }
+@media print { html, body { width: 210mm; height: 297mm; margin: 0; padding: 0; display: block; } .a4-page { margin: 0 !important; box-shadow: none !important; width: 210mm !important; height: 297mm !important; border-radius: 0; } .control-panel { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="control-panel">
+<button class="btn-control active" onclick="changeCvLanguage('vi', this)">VIE</button>
+<button class="btn-control" onclick="changeCvLanguage('en', this)">ENG</button>
+<button class="btn-control" onclick="changeCvLanguage('zh', this)">CHN</button>
+<button class="btn-control btn-download" onclick="window.print()">Download PDF</button>
+</div>
+<div class="a4-page" id="cv-page">
+<div class="header-card">
+<div class="header-info">
+<h1 data-i18n="header_name">Huỳnh Lương <span>Triệu Dĩ</span></h1>
+<h2 data-i18n="header_title">Interior Drafter / Designer</h2>
+<div class="contact-grid">
+<div class="contact-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>huynhluongtrieudi@gmail.com</div>
+<div class="contact-item"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>0969 936 404</div>
+<div class="contact-item" style="grid-column: span 2;"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span data-i18n="address">442/7 Lê Minh Nhựt, Tân An Hội, TP.HCM</span></div>
+</div>
+</div>
+<div class="avatar-box"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Avatar"></div>
+</div>
+<div class="grid-container">
+<div class="col">
+<div class="card"><div class="card-title" data-i18n="sec_profile">Profile</div><p class="objective-text" data-i18n="profile_text">Định hướng phát triển vững chắc...</p></div>
+<div class="card" style="border-color: rgba(255,149,63,0.3);"><div class="card-title" data-i18n="sec_software">Software Skills</div><div class="skill-tags"><span class="skill-tag highlight">AutoCAD</span><span class="skill-tag highlight">SketchUp</span><span class="skill-tag">Vray Render</span><span class="skill-tag">Photoshop</span><span class="skill-tag">Illustrator</span><span class="skill-tag">MS Office</span></div></div>
+<div class="card"><div class="card-title" data-i18n="sec_soft">Soft Skills</div><div class="list-item" data-i18n="soft1">Tư duy không gian & Thẩm mỹ</div><div class="list-item" data-i18n="soft2">Tỉ mỉ, cẩn thận trong chi tiết</div><div class="list-item" data-i18n="soft3">Quản lý thời gian & Tiến độ</div><div class="list-item" data-i18n="soft4">Giao tiếp, thuyết trình tốt</div></div>
+<div class="card"><div class="card-title" data-i18n="sec_lang">Languages</div><div class="list-item"><strong data-i18n="lang_cn">Tiếng Trung:</strong> <span data-i18n="lang_cn_val">HSK 5</span></div><div class="list-item"><strong data-i18n="lang_en">Tiếng Anh:</strong> <span data-i18n="lang_en_val">B1</span></div></div>
+</div>
+<div class="col">
+<div class="card"><div class="card-title" data-i18n="sec_edu">Education</div><div class="edu-item"><div class="exp-header"><div class="exp-title">Green Academy</div><div class="exp-date">2026</div></div><div class="exp-company" data-i18n="edu1_sub">Khóa học Thiết kế Nội thất (1 năm)</div><ul class="exp-desc"><li data-i18n="edu1_desc1">Đào tạo chuyên sâu từ tư duy thiết kế, phối cảnh 3D đến triển khai bản vẽ kỹ thuật.</li><li data-i18n="edu1_desc2">Thực hành thành thạo: AutoCAD, SketchUp, Vray, PTS, AI.</li></ul></div><div class="divider"></div><div class="edu-item"><div class="exp-header"><div class="exp-title" data-i18n="edu2_title">Đại học Thủ Dầu Một</div><div class="exp-date">2020 - 2024</div></div><div class="exp-company" data-i18n="edu2_sub">Ngôn ngữ Trung Quốc | GPA: 3.0/4.0</div></div></div>
+<div class="card" style="flex: 1;"><div class="card-title" data-i18n="sec_exp">Work Experience</div><div class="exp-item"><div class="exp-header"><div class="exp-title" data-i18n="exp1_title">Nhân viên phiên dịch hiện trường</div><div class="exp-date">07/2025 - 03/2026</div></div><div class="exp-company" data-i18n="exp1_company">Công ty TNHH Nhựa Việt Nam</div><ul class="exp-desc"><li data-i18n="exp1_desc1">Phiên dịch chỉ đạo kỹ thuật của chủ quản cho công nhân.</li><li data-i18n="exp1_desc2">Phụ giúp sắp xếp nhân lực và xử lý vấn đề phát sinh.</li></ul></div><div class="divider"></div><div class="exp-item"><div class="exp-header"><div class="exp-title" data-i18n="exp2_title">Quản lý chất lượng (QC)</div><div class="exp-date">09/2024 - 05/2025</div></div><div class="exp-company" data-i18n="exp2_company">Công ty TNHH Công Nghệ Chenglin</div><ul class="exp-desc"><li data-i18n="exp2_desc1">Kiểm tra chất lượng sản phẩm, đảm bảo thông số kỹ thuật.</li><li data-i18n="exp2_desc2">Tổng hợp dữ liệu, phối hợp xử lý lỗi, giảm thiểu sai sót.</li></ul></div><div class="divider"></div><div class="exp-item"><div class="exp-header"><div class="exp-title" data-i18n="exp3_title">Giáo viên Tiếng Trung</div><div class="exp-date">06/2023 - 08/2024</div></div><div class="exp-company" data-i18n="exp3_company">Trung tâm Hán Ngữ Đồng Tâm</div><ul class="exp-desc"><li data-i18n="exp3_desc1">Giảng dạy tiếng Trung cho học viên HSK1 - HSK3.</li><li data-i18n="exp3_desc2">Soạn giáo án, thiết kế bài giảng và quản lý lớp học.</li></ul></div></div>
+</div>
+</div>
+</div>
+<script>
+const translations = {
+vi: { header_name: 'Huỳnh Lương <span>Triệu Dĩ</span>', header_title: 'Interior Drafter / Designer', address: '442/7 Lê Minh Nhựt, Tân An Hội, TP.HCM', sec_profile: 'Profile', profile_text: 'Định hướng phát triển vững chắc trong Thiết kế Nội thất, tập trung triển khai bản vẽ (ft out) mặt bằng và chi tiết.', sec_software: 'Software Skills', sec_soft: 'Soft Skills', soft1: 'Tư duy không gian & Thẩm mỹ', soft2: 'Tỉ mỉ, cẩn thận trong chi tiết', soft3: 'Quản lý thời gian & Tiến độ', soft4: 'Giao tiếp, thuyết trình tốt', sec_lang: 'Languages', lang_cn: 'Tiếng Trung:', lang_cn_val: 'HSK 5', lang_en: 'Tiếng Anh:', lang_en_val: 'B1', sec_edu: 'Education', edu1_sub: 'Khóa học Thiết kế Nội thất (1 năm)', edu1_desc1: 'Đào tạo chuyên sâu từ tư duy thiết kế, phối cảnh 3D đến triển khai bản vẽ kỹ thuật.', edu1_desc2: 'Thực hành thành thạo: AutoCAD, SketchUp, Vray, PTS, AI.', edu2_title: 'Đại học Thủ Dầu Một', edu2_sub: 'Ngôn ngữ Trung Quốc | GPA: 3.0/4.0', sec_exp: 'Work Experience', exp1_title: 'Nhân viên phiên dịch hiện trường', exp1_company: 'Công ty TNHH Nhựa Việt Nam', exp1_desc1: 'Phiên dịch chỉ đạo kỹ thuật của chủ quản cho công nhân.', exp1_desc2: 'Phụ giúp sắp xếp nhân lực và xử lý vấn đề phát sinh.', exp2_title: 'Quản lý chất lượng (QC)', exp2_company: 'Công ty TNHH Công Nghệ Chenglin', exp2_desc1: 'Kiểm tra chất lượng sản phẩm, đảm bảo thông số kỹ thuật.', exp2_desc2: 'Tổng hợp dữ liệu, phối hợp xử lý lỗi, giảm thiểu sai sót.', exp3_title: 'Giáo viên Tiếng Trung', exp3_company: 'Trung tâm Hán Ngữ Đồng Tâm', exp3_desc1: 'Giảng dạy tiếng Trung cho học viên HSK1 - HSK3.', exp3_desc2: 'Soạn giáo án, thiết kế bài giảng và quản lý lớp học.' },
+en: { header_name: 'Huynh Luong <span>Trieu Di</span>', header_title: 'Interior Drafter / Designer', address: '442/7 Le Minh Nhut, Tan An Hoi, HCMC', sec_profile: 'Profile', profile_text: 'Seeking a solid career path in Interior Design, focusing on technical drafting (ft out) of floor plans and details.', sec_software: 'Software Skills', sec_soft: 'Soft Skills', soft1: 'Spatial thinking & Aesthetics', soft2: 'Meticulous & detail-oriented', soft3: 'Time & schedule management', soft4: 'Good communication & presentation', sec_lang: 'Languages', lang_cn: 'Chinese:', lang_cn_val: 'HSK 5', lang_en: 'English:', lang_en_val: 'B1', sec_edu: 'Education', edu1_sub: 'Interior Design Course (1 year)', edu1_desc1: 'Intensive training from design thinking, 3D rendering to technical drafting.', edu1_desc2: 'Proficient in: AutoCAD, SketchUp, Vray, PTS, AI.', edu2_title: 'Thu Dau Mot University', edu2_sub: 'Chinese Language | GPA: 3.0/4.0', sec_exp: 'Work Experience', exp1_title: 'On-site Interpreter', exp1_company: 'Vietnam Plastic Co., Ltd', exp1_desc1: 'Translate technical instructions from supervisors to workers.', exp1_desc2: 'Assist in arranging manpower and handling on-site issues.', exp2_title: 'Quality Control (QC)', exp2_company: 'Chenglin Technology Co., Ltd', exp2_desc1: 'Inspect product quality, ensuring technical specifications.', exp2_desc2: 'Compile data, coordinate error handling, minimize mistakes.', exp3_title: 'Chinese Teacher', exp3_company: 'Dong Tam Chinese Center', exp3_desc1: 'Teach Chinese to students at HSK1 - HSK3 levels.', exp3_desc2: 'Prepare lesson plans, design lectures, and manage classes.' },
+zh: { header_name: 'HUỲNH LƯƠNG <span>TRIỆU DĨ</span>', header_title: '室内设计师 / 绘图员', address: '胡志明市新安会社黎明悦路442/7号', sec_profile: '个人简介', profile_text: '致力于在室内设计领域长期发展，专注于平面及细节的施工图深化（ft out）。', sec_software: '软件技能', sec_soft: '软技能', soft1: '空间思维与审美', soft2: '细致严谨', soft3: '时间与进度管理', soft4: '良好的沟通与表达能力', sec_lang: '语言能力', lang_cn: '中文:', lang_cn_val: 'HSK 5', lang_en: '英语:', lang_en_val: 'B1', sec_edu: '教育与培训', edu1_sub: '室内设计课程（1年）', edu1_desc1: '从设计思维、3D效果图到技术图纸深化的全面培训。', edu1_desc2: '熟练使用：AutoCAD, SketchUp, Vray, PTS, AI。', edu2_title: '土龙木大学', edu2_sub: '中文专业 | GPA: 3.0/4.0', sec_exp: '工作经验', exp1_title: '现场翻译', exp1_company: '越南塑料有限公司', exp1_desc1: '为主管向工人传达技术指示进行翻译。', exp1_desc2: '协助安排人力并灵活处理现场突发问题。', exp2_title: '质量控制 (QC)', exp2_company: '诚林科技有限公司', exp2_desc1: '检查产品质量，确保符合技术参数。', exp2_desc2: '汇总数据，协调处理错误，减少失误。', exp3_title: '中文教师', exp3_company: '同心中文中心', exp3_desc1: '教授HSK1 - HSK3级别学生的中文。', exp3_desc2: '备课、设计教案并管理班级。' }
+};
+function changeCvLanguage(lang, btn) {
+document.querySelectorAll('.btn-control').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const key = el.getAttribute('data-i18n');
+if (translations[lang] && translations[lang][key]) el.innerHTML = translations[lang][key];
+});
+}
+// Sync avatar từ trang chính
+try {
+const savedAvatar = localStorage.getItem('heroAvatarSrc');
+if (savedAvatar) {
+const cvAvatar = document.querySelector('.avatar-box img');
+if (cvAvatar) cvAvatar.src = savedAvatar;
+}
+} catch(e) {}
+</script>
+</body>
+</html>
+    </template>
 
-    <script>
-        
-        // --- DATA DEFAULT ---
-        const defaultProjectsData = {
-                   
-            'proj-1': {
-                vi: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Chị Nguyễn (Quận 2)", context: "Khách hàng sở hữu một căn hộ 2 phòng ngủ với diện tích khiêm tốn (65m2) và mong muốn có một không gian sống mang phong cách tối giản (Minimalism) nhưng vẫn phải đảm bảo tối đa công năng lưu trữ cho gia đình 3 người. Thử thách lớn nhất là làm sao để không gian không bị bí bách và hệ thống chiếu sáng phải thực sự hợp lý.", solution: "Dỡ bỏ một số vách ngăn không cần thiết để tạo không gian mở cho phòng khách và bếp. Hệ thống tủ âm tường được triển khai chi tiết đến từng cm (ft out) để đảm bảo độ chính xác tuyệt đối khi thi công. Bản vẽ kỹ thuật bao gồm: Mặt bằng bố trí nội thất, Mặt bằng trần/điện, và chi tiết các hệ tủ.", concept: "Sự tối giản không có nghĩa là nhàm chán. Concept 'Warm Minimalism' tập trung vào việc sử dụng các vật liệu tự nhiên (gỗ sồi, đá mờ) kết hợp với ánh sáng vàng ấm để tạo ra một không gian nghỉ ngơi ấm cúng, thư giãn nhưng vẫn đầy tinh tế.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
-                en: { title: "Modern Minimalist Apartment", cat: "Residential / Ft Out", client: "Ms. Nguyen (District 2)", context: "The client owns a modest 65sqm two-bedroom apartment and desires a minimalist living space that maximizes storage for a family of three. The biggest challenge was avoiding a cramped feeling while ensuring a highly logical lighting system.", solution: "Removed unnecessary partitions to create an open space for the living room and kitchen. The built-in cabinet system was detailed down to the centimeter (ft out) to ensure absolute accuracy during construction. The technical drawings include: Furniture layout plan, Ceiling/Electrical plan, and Cabinet details.", concept: "Minimalism doesn't mean boring. The 'Warm Minimalism' concept focuses on using natural materials (oak wood, matte stone) combined with warm yellow lighting to create a cozy, relaxing, yet sophisticated resting space.", role: "Lead Drafter", year: "2025", soft: "AutoCAD, SketchUp" },
-                zh: { title: "现代极简公寓", cat: "住宅 / 施工图深化", client: "阮女士 (第二郡)", context: "客户拥有一套面积仅为65平方米的两居室，希望打造一个极简主义的生活空间，同时为三口之家提供最大的储物功能。最大的挑战是如何避免空间压抑感，并确保照明系统的绝对合理。", solution: "拆除了不必要的隔断，为客厅和厨房创造了开放式空间。嵌入式柜体系统进行了毫米级的深化设计（ft out），以确保施工时的绝对精确。技术图纸包括：家具布置平面图、天花板/电气平面图以及柜体细节图。", concept: "极简并不意味着无聊。“温暖极简主义”概念侧重于使用天然材料（橡木、哑光石材）结合温暖的黄色灯光，营造出一个舒适、放松且精致的休息空间。", role: "主案绘图员", year: "2025", soft: "AutoCAD, SketchUp" },
-                heroImg: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
-                colorPalette: ["#F5F5DC", "#D2B48C", "#8B4513", "#2F4F4F"],
-                moodboard: ["https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"],
-                floorPlans: [{ url: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", label: "Mặt bằng nội thất" },{ url: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", label: "Mặt bằng trần/điện" },{ url: "https://images.unsplash.com/photo-1541888049877-768356592d4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", label: "Chi tiết tủ bếp" }],
-                renders3D: { "Phòng Khách": ["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"],"Phòng Bếp": ["https://images.unsplash.com/photo-1556912173-3bb406ef7e77?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"] }
-            },
-            'proj-2': { /* copy data from previous code */ },
-            'proj-3': { /* copy data from previous code */ },
-            'proj-4': { /* copy data from previous code */ }
+<script>
+// =============================
+// DATA - 4 DỰ ÁN (3 NGÔN NGỮ)
+// =============================
+const defaultProjectsData = {
+    'proj-1': {
+        cover: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80',
+        colors: [
+            { hex: '#f5f0e6', name: 'Be sáng' },
+            { hex: '#c9a87c', name: 'Gỗ sồi' },
+            { hex: '#2f2f2f', name: 'Than' },
+            { hex: '#ff953f', name: 'Cam ấm' }
+        ],
+        moodboard: [
+            'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80',
+            'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80',
+            'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=600&q=80',
+            'https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80'
+        ],
+        floorPlans: [
+            { label: 'Mặt bằng tổng thể', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80' },
+            { label: 'Mặt bằng trần', img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1000&q=80' },
+            { label: 'Mặt bằng điện', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80' }
+        ],
+        spaces: [
+            { name: {vi: 'Phòng khách', en: 'Living Room', zh: '客厅'}, renders: [
+                'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=900&q=80',
+                'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=80',
+                'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80',
+                'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=900&q=80'
+            ]},
+            { name: {vi: 'Phòng bếp', en: 'Kitchen', zh: '厨房'}, renders: [
+                'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=900&q=80',
+                'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=900&q=80',
+                'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80'
+            ]},
+            { name: {vi: 'Phòng ngủ', en: 'Bedroom', zh: '卧室'}, renders: [
+                'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=900&q=80',
+                'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=80',
+                'https://images.unsplash.com/photo-1616627561950-9f746e330187?w=900&q=80'
+            ]}
+        ],
+        vi: {
+            title: 'Modern Minimalist Apartment', cat: 'Residential / Ft Out', client: 'Chị Nguyễn (Quận 2)',
+            context: 'Khách hàng sở hữu căn hộ 2 phòng ngủ 65m2, mong muốn không gian tối giản nhưng tối đa công năng lưu trữ cho gia đình 3 người. Thử thách: tránh cảm giác bí bách và hệ thống chiếu sáng hợp lý.',
+            solution: 'Dỡ bỏ vách ngăn không cần thiết để tạo không gian mở. Hệ thống tủ âm tường được triển khai chi tiết đến từng cm (ft out). Bản vẽ gồm: Mặt bằng nội thất, Mặt bằng trần/điện, chi tiết hệ tủ.',
+            concept: 'Concept "Warm Minimalism" sử dụng vật liệu tự nhiên (gỗ sồi, đá mờ) kết hợp ánh sáng vàng ấm để tạo không gian nghỉ ngơi ấm cúng, tinh tế.',
+            role: 'Lead Drafter', year: '2025', soft: 'AutoCAD, SketchUp'
+        },
+        en: {
+            title: 'Modern Minimalist Apartment', cat: 'Residential / Ft Out', client: 'Ms. Nguyen (District 2)',
+            context: 'A modest 65sqm two-bedroom apartment requiring minimalist living space with maximum storage for a family of three. Challenge: avoid cramped feeling and ensure logical lighting.',
+            solution: 'Removed unnecessary partitions to create open space. Built-in cabinets detailed to the centimeter (ft out). Drawings include: Furniture layout, Ceiling/Electrical plan, Cabinet details.',
+            concept: '"Warm Minimalism" using natural materials (oak wood, matte stone) with warm yellow lighting to create a cozy, sophisticated resting space.',
+            role: 'Lead Drafter', year: '2025', soft: 'AutoCAD, SketchUp'
+        },
+        zh: {
+            title: '现代极简公寓', cat: '住宅 / 施工图深化', client: '阮女士 (第二郡)',
+            context: '客户拥有一套65平方米的两居室，希望打造极简主义生活空间，同时为三口之家提供最大储物功能。挑战：避免空间压抑感并确保照明合理。',
+            solution: '拆除不必要的隔断，为客厅和厨房创造开放式空间。嵌入式柜体进行毫米级深化设计（ft out）。技术图纸包括：家具布置平面图、天花板/电气平面图以及柜体细节图。',
+            concept: '"温暖极简"理念专注于使用天然材料（橡木、哑光石材）结合暖黄色灯光，营造温馨、放松却不失精致的休息空间。',
+            role: '主笔绘图员', year: '2025', soft: 'AutoCAD, SketchUp'
+        }
+    },
+    'proj-2': {
+        cover: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+        colors: [
+            { hex: '#e8dcc4', name: 'Kem' },
+            { hex: '#8b6f47', name: 'Nâu gỗ' },
+            { hex: '#c9a876', name: 'Gold' },
+            { hex: '#1a1a1a', name: 'Đen' }
+        ],
+        moodboard: [
+            'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',
+            'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=600&q=80',
+            'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80'
+        ],
+        floorPlans: [
+            { label: 'Mặt bằng tổng thể', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80' },
+            { label: 'Mặt bằng tầng 1', img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1000&q=80' },
+            { label: 'Mặt bằng tầng 2', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80' }
+        ],
+        spaces: [
+            { name: {vi: 'Phòng khách', en: 'Living Room', zh: '客厅'}, renders: [
+                'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80',
+                'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=900&q=80',
+                'https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80'
+            ]},
+            { name: {vi: 'Phòng ăn', en: 'Dining Room', zh: '餐厅'}, renders: [
+                'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=900&q=80',
+                'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80'
+            ]},
+            { name: {vi: 'Phòng ngủ master', en: 'Master Bedroom', zh: '主卧室'}, renders: [
+                'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80',
+                'https://images.unsplash.com/photo-1616627561950-9f746e330187?w=900&q=80'
+            ]}
+        ],
+        vi: {
+            title: 'Luxury Living Villa', cat: 'Residential / Villa', client: 'Anh Trần (Quận 7)',
+            context: 'Biệt thự 250m2 với 4 phòng ngủ, yêu cầu phong cách sang trọng nhưng vẫn ấm cúng. Cần bố trí không gian mở kết nối phòng khách - bếp - sân vườn.',
+            solution: 'Triển khai chi tiết bản vẽ MEP (điện-nước-điều hòa) cho toàn bộ biệt thự, bản vẽ shop drawing cho các hệ tủ gỗ óc chó cao cấp và hệ đá marble.',
+            concept: 'Modern Luxury với marble trắng vân vàng, nhung xanh navy, kim loại mạ vàng làm điểm nhấn. Ánh sáng phân tầng tạo chiều sâu.',
+            role: '3D Designer & Drafter', year: '2025', soft: 'AutoCAD, SketchUp, Vray'
+        },
+        en: {
+            title: 'Luxury Living Villa', cat: 'Residential / Villa', client: 'Mr. Tran (District 7)',
+            context: 'A 250sqm villa with 4 bedrooms, requesting a luxurious yet warm style. Need open space connecting living room - kitchen - garden.',
+            solution: 'Detailed MEP drawings (electrical-plumbing-HVAC) for the whole villa, shop drawings for premium walnut cabinets and marble systems.',
+            concept: 'Modern Luxury with white-gold veined marble, navy velvet, gold-plated metal accents. Layered lighting for depth.',
+            role: '3D Designer & Drafter', year: '2025', soft: 'AutoCAD, SketchUp, Vray'
+        },
+        zh: {
+            title: '奢华生活别墅', cat: '住宅 / 别墅', client: '陈先生 (第七郡)',
+            context: '250平方米别墅，4间卧室，要求奢华但温馨。需要开放式空间连接客厅-厨房-花园。',
+            solution: '为整栋别墅深化MEP图纸（电-水-空调），为高级胡桃木柜体和石材系统绘制施工详图。',
+            concept: '现代奢华：白金纹理大理石、海军蓝天鹅绒、镀金金属作为点缀。分层照明营造深度。',
+            role: '3D设计师与绘图员', year: '2025', soft: 'AutoCAD, SketchUp, Vray'
+        }
+    },
+    'proj-3': {
+        cover: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80',
+        colors: [
+            { hex: '#3a3a3a', name: 'Xám công nghiệp' },
+            { hex: '#7a8b5c', name: 'Xanh rêu' },
+            { hex: '#d4a574', name: 'Đồng' },
+            { hex: '#f0ebe1', name: 'Trắng ngà' }
+        ],
+        moodboard: [
+            'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&q=80',
+            'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80',
+            'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80',
+            'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&q=80'
+        ],
+        floorPlans: [
+            { label: 'Mặt bằng tổng thể', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80' },
+            { label: 'Mặt bằng chi tiết khu làm việc', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80' }
+        ],
+        spaces: [
+            { name: {vi: 'Khu làm việc mở', en: 'Open Workspace', zh: '开放办公区'}, renders: [
+                'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80',
+                'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80',
+                'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&q=80'
+            ]},
+            { name: {vi: 'Phòng họp', en: 'Meeting Room', zh: '会议室'}, renders: [
+                'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80',
+                'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&q=80'
+            ]},
+            { name: {vi: 'Khu pantry', en: 'Pantry Area', zh: '茶水区'}, renders: [
+                'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80',
+                'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=900&q=80'
+            ]}
+        ],
+        vi: {
+            title: 'Creative Hub Co-working', cat: 'Commercial / Office', client: 'Startup XYZ',
+            context: 'Văn phòng 400m2 cho 80 người, cần khu vực cộng tác linh hoạt và khu focus yên tĩnh. Yêu cầu bố trí hệ thống điện cho 80 workstation.',
+            solution: 'Triển khai bản vẽ electrical layout cho 80 workstation với 4 tủ điện riêng biệt. Bản vẽ shop drawing cho hệ vách kính, hệ trần acoustic và hệ tủ locker.',
+            concept: 'Industrial meets Biophilic - bê tông trần, khung thép đen kết hợp cây xanh và gỗ sáng để tạo cảm giác cân bằng, sáng tạo.',
+            role: 'Drafter', year: '2024', soft: 'AutoCAD, Photoshop'
+        },
+        en: {
+            title: 'Creative Hub Co-working', cat: 'Commercial / Office', client: 'Startup XYZ',
+            context: 'A 400sqm office for 80 people, requiring flexible collaboration zones and quiet focus areas. Need electrical layout for 80 workstations.',
+            solution: 'Electrical layout drawings for 80 workstations with 4 separate panels. Shop drawings for glass partitions, acoustic ceilings and locker systems.',
+            concept: 'Industrial meets Biophilic - exposed concrete, black steel frames combined with greenery and light wood for balance and creativity.',
+            role: 'Drafter', year: '2024', soft: 'AutoCAD, Photoshop'
+        },
+        zh: {
+            title: '创意共享办公空间', cat: '商业 / 办公', client: 'XYZ 初创公司',
+            context: '400平方米办公室，可容纳80人，需要灵活的协作区和安静的专注区。需要为80个工位配置电气系统。',
+            solution: '绘制80个工位的电气布置图，设4个独立配电箱。绘制玻璃隔断、吸音天花板和储物柜系统的施工详图。',
+            concept: '工业风与亲生物设计相结合 - 裸露混凝土、黑色钢架结合绿植和浅色木材，营造平衡与创意的氛围。',
+            role: '绘图员', year: '2024', soft: 'AutoCAD, Photoshop'
+        }
+    },
+    'proj-4': {
+        cover: 'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=1200&q=80',
+        colors: [
+            { hex: '#ffffff', name: 'Trắng' },
+            { hex: '#e8d4b0', name: 'Gỗ sáng' },
+            { hex: '#b8875c', name: 'Đồng cổ' },
+            { hex: '#3a3a3a', name: 'Xám đậm' }
+        ],
+        moodboard: [
+            'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=600&q=80',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',
+            'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80',
+            'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80'
+        ],
+        floorPlans: [
+            { label: 'Mặt bằng bếp', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80' },
+            { label: 'Chi tiết tủ bếp trên', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80' },
+            { label: 'Chi tiết tủ bếp dưới', img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1000&q=80' }
+        ],
+        spaces: [
+            { name: {vi: 'Toàn cảnh bếp', en: 'Kitchen Overview', zh: '厨房全景'}, renders: [
+                'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=900&q=80',
+                'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=900&q=80',
+                'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80'
+            ]},
+            { name: {vi: 'Khu bếp nấu', en: 'Cooking Zone', zh: '烹饪区'}, renders: [
+                'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80',
+                'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=900&q=80'
+            ]},
+            { name: {vi: 'Quầy bar', en: 'Bar Counter', zh: '吧台'}, renders: [
+                'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80',
+                'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80'
+            ]}
+        ],
+        vi: {
+            title: 'Modular Kitchen Design', cat: 'Residential / Ft Out', client: 'Chị Lê (Bình Thạnh)',
+            context: 'Bếp hình chữ L 15m2, cần tối đa hóa lưu trữ với thiết bị tích hợp. Yêu cầu bản vẽ chi tiết đến từng module tủ để đảm bảo thi công chính xác.',
+            solution: 'Triển khai bản vẽ shop drawing chi tiết cho 12 module tủ bếp, bao gồm: kích thước từng khoang, vị trí bản lề, ray trượt, khoét lỗ chậu rửa và bếp từ. Bản vẽ điện cho các thiết bị tích hợp.',
+            concept: 'Scandinavian Kitchen - gỗ sáng tự nhiên, mặt bàn đá trắng, tay nắm đồng cổ. Bố trí theo nguyên tắc tam giác bếp chuẩn (chậu rửa - bếp nấu - tủ lạnh).',
+            role: 'Lead Drafter', year: '2025', soft: 'AutoCAD'
+        },
+        en: {
+            title: 'Modular Kitchen Design', cat: 'Residential / Ft Out', client: 'Ms. Le (Binh Thanh)',
+            context: 'An L-shaped 15sqm kitchen, requiring maximum storage with integrated appliances. Need detailed drawings per module for accurate construction.',
+            solution: 'Detailed shop drawings for 12 kitchen cabinet modules, including: each compartment size, hinge positions, sliding rails, sink and induction cooktop cutouts. Electrical drawings for integrated appliances.',
+            concept: 'Scandinavian Kitchen - light natural wood, white stone countertop, antique brass handles. Layout follows the standard kitchen triangle rule.',
+            role: 'Lead Drafter', year: '2025', soft: 'AutoCAD'
+        },
+        zh: {
+            title: '模块化厨房设计', cat: '住宅 / 施工图深化', client: '黎女士 (平盛郡)',
+            context: 'L型15平方米厨房，需要最大化储物并整合电器。需要每个柜体模块的详细图纸以确保施工准确。',
+            solution: '为12个厨房柜体模块绘制详细施工详图，包括：每个隔间尺寸、铰链位置、滑轨、水槽和电磁炉开孔。为整合电器绘制电气图纸。',
+            concept: '北欧厨房 - 浅色天然木材、白色石材台面、复古黄铜拉手。按照标准厨房三角（水槽-灶台-冰箱）布置。',
+            role: '主笔绘图员', year: '2025', soft: 'AutoCAD'
+        }
+    }
+};
+
+// =============================
+// STATE
+// =============================
+let projectsData = (() => {
+    try {
+        const saved = localStorage.getItem('projectsData');
+        if (saved) return JSON.parse(saved);
+    } catch(e) {}
+    return JSON.parse(JSON.stringify(defaultProjectsData));
+})();
+
+let currentLang = 'vi';
+let currentProjectId = null;
+let currentSpaceIndex = 0;
+let currentSlideIndex = 0;
+let isEditMode = false;
+
+// =============================
+// i18n TRANSLATIONS
+// =============================
+const translations = {
+    vi: {}, // Default language - content đã có sẵn trong HTML
+    en: {
+        nav_home: 'Home', nav_about: 'About', nav_port: 'Portfolio', nav_contact: 'Contact',
+        status_badge: 'Available for work',
+        hero_name: 'Huynh Luong <br><span>Trieu Di</span>',
+        hero_title: 'Interior Drafter / Designer',
+        hero_desc: 'Seeking a solid career path in Interior Design, focusing on <strong>technical drafting (ft out)</strong> of floor plans and details. Strong spatial thinking, technical meticulousness, and multilingual ability.',
+        btn_view_port: 'View Portfolio', btn_view_cv: 'View CV', btn_send_email: 'Send Email',
+        expert_level: 'Expert level', certified: 'Certified 2026',
+        sec_about_title: 'About Me',
+        card_profile: 'About Me',
+        profile_desc: 'Aiming to bring practical experience from production management and professional knowledge to create accurate, optimized drawings. Always learning to update the latest design trends, harmonizing function and aesthetics.',
+        card_basic_info: 'Basic Info', location: 'Ho Chi Minh City', availability: 'Available Full-time / Remote',
+        card_soft_skills: 'Software Skills', card_lang: 'Languages',
+        lang_cn: '<strong>Chinese:</strong> HSK 5', lang_en: '<strong>English:</strong> B1',
+        card_soft_skills_2: 'Soft Skills',
+        soft_1: '▹ Spatial thinking & Aesthetics', soft_2: '▹ Meticulous & detail-oriented',
+        soft_3: '▹ Time & schedule management', soft_4: '▹ Good communication & presentation',
+        card_work_exp: 'Work Experience',
+        exp_1_title: 'On-site Interpreter', exp_1_comp: 'Vietnam Plastic Co., Ltd',
+        exp_1_desc1: 'Translated technical instructions from supervisors to workers, ensuring accurate communication.',
+        exp_1_desc2: 'Assisted in arranging manpower and flexibly handled on-site issues.',
+        exp_2_title: 'Quality Control (QC)', exp_2_comp: 'Chenglin Technology Co., Ltd',
+        exp_2_desc1: 'Inspected product quality, ensuring technical specifications.',
+        exp_2_desc2: 'Compiled data, coordinated error handling, minimized mistakes.',
+        exp_3_title: 'Chinese Teacher', exp_3_comp: 'Dong Tam Chinese Center',
+        exp_3_desc1: 'Taught Chinese to students at HSK1 - HSK3 levels.',
+        exp_3_desc2: 'Prepared lesson plans, designed lectures, and managed classes.',
+        card_edu: 'Education',
+        edu_1_sub: 'Interior Design Course (1 year)',
+        edu_1_desc1: 'Intensive training from design thinking, 3D rendering to technical drafting.',
+        edu_1_desc2: 'Proficient in: AutoCAD, SketchUp, Vray, PTS, AI.',
+        edu_2_title: 'Thu Dau Mot University', edu_2_sub: 'Chinese Language | GPA: 3.0/4.0',
+        sec_port_title: 'Featured Projects',
+        process_title: 'Working Process',
+        process_1_title: 'Listen', process_1_time: '1-3 days',
+        process_1_desc: 'Chat to understand goals, customers, and competitors. Finalize scope, timeline, and budget.',
+        process_2_title: 'Sketch', process_2_time: '1 week',
+        process_2_desc: 'Propose 2-3 concept directions with moodboards to pick the path.',
+        process_3_title: 'Refine', process_3_time: '1-3 weeks',
+        process_3_desc: 'Develop chosen direction, apply to touchpoints, revise based on feedback.',
+        process_4_title: 'Deliver', process_4_time: '2 days',
+        process_4_desc: 'Print-ready files, source files, guidelines or handoff for dev.',
+        cta_title: 'Ready to <br><span>collaborate?</span>',
+        cta_desc: 'I\'m always looking for new opportunities to grow and bring my knowledge and meticulousness into real projects. Contact me now!',
+        cta_call: 'Call Me', cta_email: 'Send Email',
+        form_title: 'Or leave a message', form_name: 'Full name', form_email: 'Email',
+        form_msg: 'Message', form_submit: 'Send Message',
+        footer_brand_desc: 'Designing minimal, sophisticated, and functional living spaces.',
+        footer_menu_1: 'Links', footer_news_title: 'Newsletter',
+        footer_news_desc: 'Get updates on new projects and design trends.',
+        footer_news_placeholder: 'Your email...', footer_news_btn: 'Send',
+        modal_client_label: 'Client', modal_year_label: 'Year', modal_role_label: 'Role', modal_soft_label: 'Software',
+        modal_context_title: 'Context & Challenge', modal_solution_title: 'Solution',
+        modal_concept_title: 'Design Concept', modal_color_title: 'Color Palette',
+        modal_moodboard_title: 'Moodboard', modal_floorplan_title: 'Floor Plan Drafting',
+        modal_3d_title: '3D Rendering', view_grid: 'Grid', view_slideshow: 'Slideshow'
+    },
+    zh: {
+        nav_home: '首页', nav_about: '关于', nav_port: '作品集', nav_contact: '联系',
+        status_badge: '可接受工作',
+        hero_name: 'HUỲNH LƯƠNG <br><span>TRIỆU DĨ</span>',
+        hero_title: '室内设计师 / 绘图员',
+        hero_desc: '致力于在室内设计领域长期发展，专注于平面及细节的<strong>施工图深化（ft out）</strong>。具备良好的空间思维、技术细致度以及多语言能力。',
+        btn_view_port: '查看作品集', btn_view_cv: '查看简历', btn_send_email: '发送邮件',
+        expert_level: '专家水平', certified: '2026认证',
+        sec_about_title: '关于我',
+        card_profile: '个人简介',
+        profile_desc: '希望将生产管理的实践经验与专业知识相结合，绘制精确、优化的图纸。不断学习最新设计趋势，兼顾功能与美学。',
+        card_basic_info: '基本信息', location: '胡志明市', availability: '全职 / 远程 均可',
+        card_soft_skills: '软件技能', card_lang: '语言能力',
+        lang_cn: '<strong>中文：</strong> HSK 5', lang_en: '<strong>英语：</strong> B1',
+        card_soft_skills_2: '软技能',
+        soft_1: '▹ 空间思维与审美', soft_2: '▹ 细致严谨', soft_3: '▹ 时间与进度管理', soft_4: '▹ 良好的沟通与表达能力',
+        card_work_exp: '工作经验',
+        exp_1_title: '现场翻译', exp_1_comp: '越南塑料有限公司',
+        exp_1_desc1: '为主管向工人传达技术指示进行翻译，确保信息准确。',
+        exp_1_desc2: '协助安排人力并灵活处理现场问题。',
+        exp_2_title: '质量控制 (QC)', exp_2_comp: '诚林科技有限公司',
+        exp_2_desc1: '检查产品质量，确保符合技术参数。', exp_2_desc2: '汇总数据，协调处理错误，减少失误。',
+        exp_3_title: '中文教师', exp_3_comp: '同心中文中心',
+        exp_3_desc1: '教授HSK1 - HSK3级别学生的中文。', exp_3_desc2: '备课、设计教案并管理班级。',
+        card_edu: '教育背景',
+        edu_1_sub: '室内设计课程（1年）',
+        edu_1_desc1: '从设计思维、3D效果图到技术图纸深化的全面培训。',
+        edu_1_desc2: '熟练使用：AutoCAD, SketchUp, Vray, PTS, AI。',
+        edu_2_title: '土龙木大学', edu_2_sub: '中文专业 | GPA: 3.0/4.0',
+        sec_port_title: '精选项目',
+        process_title: '工作流程',
+        process_1_title: '倾听', process_1_time: '1-3天',
+        process_1_desc: '沟通了解目标、客户和竞争对手。确定范围、时间表和预算。',
+        process_2_title: '草图', process_2_time: '1周',
+        process_2_desc: '提出2-3个概念方向及情绪板，选择方向。',
+        process_3_title: '完善', process_3_time: '1-3周',
+        process_3_desc: '深化选定方向，应用到触点，根据反馈修改。',
+        process_4_title: '交付', process_4_time: '2天',
+        process_4_desc: '印刷文件、源文件、规范或交接给开发。',
+        cta_title: '准备好 <br><span>合作了吗？</span>',
+        cta_desc: '我一直寻找新机会来成长，将我的知识和细致带入实际项目。立即联系我！',
+        cta_call: '致电我', cta_email: '发送邮件',
+        form_title: '或留言', form_name: '姓名', form_email: '邮箱',
+        form_msg: '留言', form_submit: '发送留言',
+        footer_brand_desc: '设计简约、精致、功能优化的生活空间。',
+        footer_menu_1: '链接', footer_news_title: '订阅资讯',
+        footer_news_desc: '获取新项目和设计趋势信息。',
+        footer_news_placeholder: '您的邮箱...', footer_news_btn: '发送',
+        modal_client_label: '业主', modal_year_label: '年份', modal_role_label: '角色', modal_soft_label: '软件',
+        modal_context_title: '背景与挑战', modal_solution_title: '解决方案',
+        modal_concept_title: '设计概念', modal_color_title: '配色方案',
+        modal_moodboard_title: '情绪板', modal_floorplan_title: '平面图深化',
+        modal_3d_title: '3D渲染', view_grid: '网格', view_slideshow: '幻灯片'
+    }
+};
+
+// =============================
+// PORTFOLIO RENDER
+// =============================
+function renderPortfolio() {
+    const grid = document.getElementById('portfolioGrid');
+    if (!grid) return;
+    grid.innerHTML = Object.entries(projectsData).map(([id, p]) => {
+        const t = p[currentLang] || p.vi;
+        return `
+            <div class="project-card" onclick="openProject('${id}')">
+                <div class="project-img"><img src="${p.cover}" alt="${t.title}"></div>
+                <div class="project-info">
+                    <div class="project-header">
+                        <h3 class="project-title">${t.title}</h3>
+                        <span class="project-cat">${t.cat}</span>
+                    </div>
+                    <p class="project-desc">${t.context.substring(0, 180)}...</p>
+                    <span class="btn-showreel">Xem chi tiết
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// =============================
+// PROJECT MODAL
+// =============================
+function openProject(id) {
+    currentProjectId = id;
+    const p = projectsData[id];
+    if (!p) return;
+    const t = p[currentLang] || p.vi;
+
+    document.getElementById('modalHeroImg').src = p.cover;
+    document.getElementById('modalCat').textContent = t.cat;
+    document.getElementById('modalTitle').textContent = t.title;
+    document.getElementById('modalClient').textContent = t.client;
+    document.getElementById('modalYear').textContent = t.year;
+    document.getElementById('modalRole').textContent = t.role;
+    document.getElementById('modalSoft').textContent = t.soft;
+    document.getElementById('modalContext').textContent = t.context;
+    document.getElementById('modalSolution').textContent = t.solution;
+    document.getElementById('modalConcept').textContent = t.concept;
+
+    document.getElementById('modalColorPalette').innerHTML = (p.colors || []).map(c => `
+        <div class="color-swatch">
+            <div class="swatch-box" style="background:${c.hex}"></div>
+            <div class="swatch-hex">${c.hex}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('modalMoodboard').innerHTML = (p.moodboard || []).slice(0, 4).map(url => `<img src="${url}" alt="mood">`).join('');
+
+    const fpContainer = document.getElementById('modalFloorPlans');
+    fpContainer.innerHTML = (p.floorPlans || []).map(fp => `<div class="slider-item"><img src="${fp.img}" alt="${fp.label}"></div>`).join('');
+    document.getElementById('modalFloorPlanDots').innerHTML = (p.floorPlans || []).map((fp, i) => `
+        <button class="dot-btn ${i === 0 ? 'active' : ''}" onclick="goToFloorPlan(${i})">
+            <span class="dot-circle"></span><span class="dot-label">${fp.label}</span>
+        </button>
+    `).join('');
+    fpContainer.scrollLeft = 0;
+
+    currentSpaceIndex = 0;
+    currentSlideIndex = 0;
+    renderSpaceTabs();
+    renderSpaceRenders();
+
+    document.querySelectorAll('.view-toggle .toggle-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+    document.getElementById('renderGrid').classList.add('active');
+    document.getElementById('renderSlideshow').classList.remove('active');
+
+    document.getElementById('projectModal').showModal();
+}
+
+function renderSpaceTabs() {
+    const p = projectsData[currentProjectId];
+    document.getElementById('modalSpaceTabs').innerHTML = (p.spaces || []).map((s, i) => `
+        <button class="space-tab ${i === currentSpaceIndex ? 'active' : ''}" onclick="selectSpace(${i})">
+            ${s.name[currentLang] || s.name.vi}
+        </button>
+    `).join('');
+}
+
+function renderSpaceRenders() {
+    const p = projectsData[currentProjectId];
+    const space = (p.spaces || [])[currentSpaceIndex];
+    if (!space) return;
+    const renders = space.renders || [];
+
+    document.getElementById('renderGrid').innerHTML = renders.map(url => `<img src="${url}" alt="render">`).join('');
+
+    const slideshow = document.getElementById('renderSlideshow');
+    slideshow.querySelectorAll('.slide-img').forEach(el => el.remove());
+    renders.forEach((url, i) => {
+        const img = document.createElement('img');
+        img.className = 'slide-img' + (i === 0 ? ' active' : '');
+        img.src = url;
+        img.alt = 'render';
+        slideshow.appendChild(img);
+    });
+    currentSlideIndex = 0;
+    document.getElementById('slideCounter').textContent = `1 / ${renders.length}`;
+}
+
+function selectSpace(i) {
+    currentSpaceIndex = i;
+    renderSpaceTabs();
+    renderSpaceRenders();
+}
+
+function goToFloorPlan(i) {
+    const container = document.getElementById('modalFloorPlans');
+    container.scrollLeft = i * container.offsetWidth;
+    document.querySelectorAll('#modalFloorPlanDots .dot-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+}
+
+function toggle3DView(mode, btn) {
+    document.querySelectorAll('.view-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('renderGrid').classList.toggle('active', mode === 'grid');
+    document.getElementById('renderSlideshow').classList.toggle('active', mode === 'slideshow');
+}
+
+function changeSlide(dir) {
+    const p = projectsData[currentProjectId];
+    const space = (p.spaces || [])[currentSpaceIndex];
+    if (!space) return;
+    const total = (space.renders || []).length;
+    currentSlideIndex = (currentSlideIndex + dir + total) % total;
+    document.querySelectorAll('#renderSlideshow .slide-img').forEach((el, i) => el.classList.toggle('active', i === currentSlideIndex));
+    document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${total}`;
+}
+
+function closeModal() {
+    document.getElementById('projectModal').close();
+}
+
+// =============================
+// ADMIN
+// =============================
+function toggleAdminSidebar() {
+    const sb = document.getElementById('adminSidebar');
+    sb.classList.toggle('open');
+    if (sb.classList.contains('open')) loadAdminProjectData();
+}
+
+function loadAdminProjectData() {
+    const id = document.getElementById('adminProjectSelect').value;
+    const p = projectsData[id];
+    if (!p) return;
+    const t = p.vi;
+
+    document.getElementById('adm_title').value = t.title || '';
+    document.getElementById('adm_cat').value = t.cat || '';
+    document.getElementById('adm_client').value = t.client || '';
+    document.getElementById('adm_year').value = t.year || '';
+    document.getElementById('adm_role').value = t.role || '';
+    document.getElementById('adm_soft').value = t.soft || '';
+    document.getElementById('adm_context').value = t.context || '';
+    document.getElementById('adm_solution').value = t.solution || '';
+    document.getElementById('adm_concept').value = t.concept || '';
+
+    const prev = document.getElementById('adm_cover_preview');
+    if (p.cover) { prev.src = p.cover; prev.style.display = 'block'; } else prev.style.display = 'none';
+
+    // Moodboard
+    const moodList = document.getElementById('adm_moodboard_list');
+    moodList.innerHTML = '';
+    (p.moodboard || []).forEach((url, i) => {
+        const div = document.createElement('div');
+        div.className = 'img-list-item';
+        div.innerHTML = `
+            <img src="${url}">
+            <input type="text" value="${url}" onchange="updateMoodboard(${i}, this.value)">
+            <button class="btn-del" onclick="removeMoodboard(${i})">×</button>
+        `;
+        moodList.appendChild(div);
+    });
+
+    // Floorplans
+    const fpList = document.getElementById('adm_floorplan_list');
+    fpList.innerHTML = '';
+    (p.floorPlans || []).forEach((fp, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'background:var(--hover-bg);padding:8px;border-radius:6px;margin-bottom:8px;';
+        div.innerHTML = `
+            <input type="text" value="${fp.label}" placeholder="Label" onchange="updateFloorPlan(${i},'label',this.value)" style="width:100%;margin-bottom:5px;padding:5px;font-size:12px;">
+            <div style="display:flex;gap:5px;align-items:center;">
+                <img src="${fp.img}" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+                <input type="text" value="${fp.img}" onchange="updateFloorPlan(${i},'img',this.value)" style="flex:1;padding:5px;font-size:11px;">
+                <button class="btn-del" onclick="removeFloorPlan(${i})">×</button>
+            </div>
+        `;
+        fpList.appendChild(div);
+    });
+
+    // Spaces
+    const spList = document.getElementById('adm_render_spaces');
+    spList.innerHTML = '';
+    (p.spaces || []).forEach((s, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'background:var(--hover-bg);padding:8px;border-radius:6px;margin-bottom:8px;';
+        div.innerHTML = `
+            <div style="display:flex;gap:5px;align-items:center;margin-bottom:5px;">
+                <input type="text" value="${s.name.vi}" placeholder="Tên" onchange="updateSpace(${i},'vi',this.value)" style="flex:1;padding:5px;font-size:12px;">
+                <button class="btn-del" onclick="removeSpace(${i})">×</button>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">${(s.renders || []).length} renders</div>
+            <textarea placeholder="URLs, mỗi dòng 1 ảnh" onchange="updateSpaceRenders(${i},this.value)" style="width:100%;min-height:60px;padding:5px;font-size:11px;">${(s.renders || []).join('\n')}</textarea>
+        `;
+        spList.appendChild(div);
+    });
+}
+
+function handleImageUpload(event, type) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const id = document.getElementById('adminProjectSelect').value;
+        if (type === 'cover') {
+            projectsData[id].cover = e.target.result;
+            const prev = document.getElementById('adm_cover_preview');
+            prev.src = e.target.result; prev.style.display = 'block';
+        } else if (type === 'moodboard') {
+            if (!projectsData[id].moodboard) projectsData[id].moodboard = [];
+            projectsData[id].moodboard.push(e.target.result);
+            loadAdminProjectData();
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function addNewFloorPlan() {
+    const id = document.getElementById('adminProjectSelect').value;
+    if (!projectsData[id].floorPlans) projectsData[id].floorPlans = [];
+    projectsData[id].floorPlans.push({ label: 'Mặt bằng mới', img: '' });
+    loadAdminProjectData();
+}
+function removeFloorPlan(i) {
+    const id = document.getElementById('adminProjectSelect').value;
+    projectsData[id].floorPlans.splice(i, 1);
+    loadAdminProjectData();
+}
+function updateFloorPlan(i, field, val) {
+    projectsData[document.getElementById('adminProjectSelect').value].floorPlans[i][field] = val;
+}
+function addNewSpace() {
+    const id = document.getElementById('adminProjectSelect').value;
+    if (!projectsData[id].spaces) projectsData[id].spaces = [];
+    projectsData[id].spaces.push({ name: {vi: 'Không gian mới', en: 'New Space', zh: '新空间'}, renders: [] });
+    loadAdminProjectData();
+}
+function removeSpace(i) {
+    const id = document.getElementById('adminProjectSelect').value;
+    projectsData[id].spaces.splice(i, 1);
+    loadAdminProjectData();
+}
+function updateSpace(i, lang, val) {
+    projectsData[document.getElementById('adminProjectSelect').value].spaces[i].name[lang] = val;
+}
+function updateSpaceRenders(i, val) {
+    projectsData[document.getElementById('adminProjectSelect').value].spaces[i].renders = val.split('\n').map(s => s.trim()).filter(Boolean);
+}
+function updateMoodboard(i, val) {
+    projectsData[document.getElementById('adminProjectSelect').value].moodboard[i] = val;
+}
+function removeMoodboard(i) {
+    projectsData[document.getElementById('adminProjectSelect').value].moodboard.splice(i, 1);
+    loadAdminProjectData();
+}
+
+function saveAdminData() {
+    const id = document.getElementById('adminProjectSelect').value;
+    const p = projectsData[id];
+    if (!p) return;
+    p.vi.title = document.getElementById('adm_title').value;
+    p.vi.cat = document.getElementById('adm_cat').value;
+    p.vi.client = document.getElementById('adm_client').value;
+    p.vi.year = document.getElementById('adm_year').value;
+    p.vi.role = document.getElementById('adm_role').value;
+    p.vi.soft = document.getElementById('adm_soft').value;
+    p.vi.context = document.getElementById('adm_context').value;
+    p.vi.solution = document.getElementById('adm_solution').value;
+    p.vi.concept = document.getElementById('adm_concept').value;
+
+    try {
+        localStorage.setItem('projectsData', JSON.stringify(projectsData));
+        alert('Đã lưu thành công!');
+        renderPortfolio();
+        document.getElementById('adminSidebar').classList.remove('open');
+    } catch(e) {
+        alert('Lỗi lưu trữ (có thể do ảnh quá lớn): ' + e.message);
+    }
+}
+
+// =============================
+// AVATAR UPLOAD (FIX 2)
+// =============================
+function handleAvatarUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    // Compress ảnh để tránh đầy localStorage
+    const img = new Image();
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        img.onload = function() {
+            // Resize về max 400px
+            const canvas = document.createElement('canvas');
+            const maxSize = 400;
+            let w = img.width, h = img.height;
+            if (w > h) { if (w > maxSize) { h = h * maxSize / w; w = maxSize; } }
+            else { if (h > maxSize) { w = w * maxSize / h; h = maxSize; } }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            applyAvatar(dataUrl);
         };
-        
-        // Ghi đè dữ liệu mẫu cho 2,3,4 để code gọn hơn
-        defaultProjectsData['proj-2'] = JSON.parse(JSON.stringify(defaultProjectsData['proj-1']));
-        defaultProjectsData['proj-2'].vi.title = "Luxury Living Space"; defaultProjectsData['proj-2'].vi.cat = "3D Render / Concept";
-        defaultProjectsData['proj-2'].en.title = "Luxury Living Space"; defaultProjectsData['proj-2'].en.cat = "3D Render / Concept";
-        defaultProjectsData['proj-2'].zh.title = "奢华起居空间"; defaultProjectsData['proj-2'].zh.cat = "3D渲染 / 概念设计";
-        defaultProjectsData['proj-2'].heroImg = "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80";
-        
-        defaultProjectsData['proj-3'] = JSON.parse(JSON.stringify(defaultProjectsData['proj-1']));
-        defaultProjectsData['proj-3'].vi.title = "Co-working Space Layout"; defaultProjectsData['proj-3'].vi.cat = "Commercial / Drafting";
-        defaultProjectsData['proj-3'].en.title = "Co-working Space Layout"; defaultProjectsData['proj-3'].en.cat = "Commercial / Drafting";
-        defaultProjectsData['proj-3'].zh.title = "联合办公空间布局"; defaultProjectsData['proj-3'].zh.cat = "商业 / 绘图";
-        defaultProjectsData['proj-3'].heroImg = "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80";
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
 
-        defaultProjectsData['proj-4'] = JSON.parse(JSON.stringify(defaultProjectsData['proj-1']));
-        defaultProjectsData['proj-4'].vi.title = "Modular Kitchen Setup"; defaultProjectsData['proj-4'].vi.cat = "Detail Drawing";
-        defaultProjectsData['proj-4'].en.title = "Modular Kitchen Setup"; defaultProjectsData['proj-4'].en.cat = "Detail Drawing";
-        defaultProjectsData['proj-4'].zh.title = "模块化厨房设置"; defaultProjectsData['proj-4'].zh.cat = "细节图";
-        defaultProjectsData['proj-4'].heroImg = "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80";
+function applyAvatar(dataUrl) {
+    const hero = document.getElementById('heroAvatar');
+    if (hero) hero.src = dataUrl;
+    const preview = document.getElementById('adm_avatar_preview');
+    if (preview) { preview.src = dataUrl; preview.style.display = 'block'; }
+    try { localStorage.setItem('heroAvatarSrc', dataUrl); } catch(e) { alert('Không đủ dung lượng lưu ảnh. Hãy chọn ảnh nhỏ hơn.'); }
+}
 
-        // --- LOGIC LOAD/SAVE DATA ---
-        let projectsData = JSON.parse(localStorage.getItem('hltd_projects_v3')) || defaultProjectsData;
-        
-        // Render Portfolio Cards on load
-        document.addEventListener('DOMContentLoaded', () => {
-            renderPortfolioGrid();
-            updateThemeIcon(document.documentElement.getAttribute('data-theme'));
+function resetAvatar() {
+    const def = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+    const hero = document.getElementById('heroAvatar');
+    if (hero) hero.src = def;
+    const preview = document.getElementById('adm_avatar_preview');
+    if (preview) { preview.style.display = 'none'; preview.src = ''; }
+    try { localStorage.removeItem('heroAvatarSrc'); } catch(e) {}
+}
+
+function restoreAvatar() {
+    try {
+        const saved = localStorage.getItem('heroAvatarSrc');
+        if (saved) {
+            const hero = document.getElementById('heroAvatar');
+            if (hero) hero.src = saved;
+            const preview = document.getElementById('adm_avatar_preview');
+            if (preview) { preview.src = saved; preview.style.display = 'block'; }
+        }
+    } catch(e) {}
+}
+
+// =============================
+// THEME
+// =============================
+function toggleTheme() {
+    const html = document.documentElement;
+    const cur = html.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon(next);
+}
+function updateThemeIcon(theme) {
+    const moon = document.getElementById('icon-moon');
+    const sun = document.getElementById('icon-sun');
+    if (!moon || !sun) return;
+    moon.style.display = theme === 'dark' ? 'block' : 'none';
+    sun.style.display = theme === 'light' ? 'block' : 'none';
+}
+
+// =============================
+// LANGUAGE SWITCH
+// =============================
+function changeLanguage(lang, btn) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+    if (lang === 'vi') {
+        // Reload từ bản gốc
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const orig = originalI18n[key];
+            if (orig) el.innerHTML = orig;
         });
-
-        function renderPortfolioGrid() {
-            const grid = document.getElementById('portfolioGrid');
-            grid.innerHTML = '';
-            
-            Object.keys(projectsData).forEach((key, index) => {
-                const p = projectsData[key];
-                const langData = p[currentLang];
-                
-                const card = document.createElement('div');
-                card.className = `project-card reveal delay-${index % 2}`;
-                card.onclick = () => openProject(key);
-                
-                card.innerHTML = `
-                    <div class="project-img">
-                        <img src="${p.heroImg}" alt="${langData.title}">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title" data-i18n="proj_${index+1}_title">${langData.title}</h3>
-                            <span class="project-cat" data-i18n="proj_${index+1}_cat">${langData.cat}</span>
-                        </div>
-                        <p class="project-desc" data-i18n="proj_${index+1}_desc">${langData.context.substring(0, 100)}...</p>
-                        <span class="btn-showreel">
-                            <span data-i18n="btn_view_detail">Xem chi tiết</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-            // Kích hoạt lại animation
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        revealObserver.unobserve(entry.target); 
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-            revealElements.forEach(el => revealObserver.observe(el));
-        }
-
-        function saveDataToLocalStorage() {
-            localStorage.setItem('hltd_projects_v3', JSON.stringify(projectsData));
-        }
-
-        // --- EDIT MODE LOGIC ---
-        let isEditMode = false;
-        function toggleEditMode() {
-            isEditMode = !isEditMode;
-            const btn = document.getElementById('toggleEditBtn');
-            const elements = document.querySelectorAll('h1, h2, h3, h4, p, span, a, div.card-title, div.timeline-title, div.timeline-subtitle, li');
-            
-            if (isEditMode) {
-                btn.classList.add('active');
-                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Tắt chế độ Sửa`;
-                elements.forEach(el => {
-                    if (!el.closest('.admin-sidebar') && !el.closest('.fab-container') && !el.closest('.edit-controls') && !el.closest('.control-panel')) {
-                        el.setAttribute('contenteditable', 'true');
-                        // Ngăn chặn click link khi đang sửa
-                        el.addEventListener('click', preventLink, true);
-                    }
-                });
-            } else {
-                btn.classList.remove('active');
-                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Bật chế độ Sửa Text`;
-                elements.forEach(el => {
-                    el.removeAttribute('contenteditable');
-                    el.removeEventListener('click', preventLink, true);
-                });
-                // Lưu các thay đổi text tĩnh (không thuộc dự án) - Demo đơn giản là lưu cứng
-                // Trong thực tế, để lưu text tĩnh vào localStorage cần ID cho từng element, khá phức tạp. 
-                // Ở đây tôi ưu tiên lưu dữ liệu dự án qua Admin Panel.
-            }
-        }
-        function preventLink(e) { e.preventDefault(); }
-
-        // --- ADMIN SIDEBAR LOGIC ---
-        function toggleAdminSidebar() {
-            const sidebar = document.getElementById('adminSidebar');
-            sidebar.classList.toggle('open');
-            if (sidebar.classList.contains('open')) {
-                document.getElementById('adminProjectSelect').value = 'proj-1'; // Reset về 1
-                loadAdminProjectData();
-            }
-        }
-
-        let currentAdminProj = 'proj-1';
-        
-        function loadAdminProjectData() {
-            currentAdminProj = document.getElementById('adminProjectSelect').value;
-            const p = projectsData[currentAdminProj];
-            const d = p.vi; // Mặc định sửa tiếng Việt
-            
-            document.getElementById('adm_title').value = d.title;
-            document.getElementById('adm_cat').value = d.cat;
-            document.getElementById('adm_client').value = d.client;
-            document.getElementById('adm_year').value = d.year;
-            document.getElementById('adm_role').value = d.role;
-            document.getElementById('adm_soft').value = d.soft;
-            document.getElementById('adm_context').value = d.context;
-            document.getElementById('adm_solution').value = d.solution;
-            document.getElementById('adm_concept').value = d.concept;
-            
-            // Cover
-            document.getElementById('adm_cover_preview').src = p.heroImg;
-            document.getElementById('adm_cover_preview').style.display = 'block';
-
-            renderAdminMoodboard();
-            renderAdminFloorPlans();
-            renderAdminRenders();
-        }
-
-        // Cover Upload
-        function handleImageUpload(event, type, spaceName = null) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const base64Img = e.target.result;
-                    if (type === 'cover') {
-                        projectsData[currentAdminProj].heroImg = base64Img;
-                        document.getElementById('adm_cover_preview').src = base64Img;
-                    } else if (type === 'moodboard') {
-                        projectsData[currentAdminProj].moodboard.push(base64Img);
-                        renderAdminMoodboard();
-                    } else if (type === 'render') {
-                        projectsData[currentAdminProj].renders3D[spaceName].push(base64Img);
-                        renderAdminRenders();
-                    }
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        // Moodboard
-        function renderAdminMoodboard() {
-            const list = document.getElementById('adm_moodboard_list');
-            list.innerHTML = '';
-            projectsData[currentAdminProj].moodboard.forEach((url, index) => {
-                const item = document.createElement('div');
-                item.className = 'img-list-item';
-                item.innerHTML = `<img src="${url}"><span style="flex:1; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ảnh ${index+1}</span><button class="btn-del" onclick="deleteMoodboard(${index})">Xóa</button>`;
-                list.appendChild(item);
-            });
-        }
-        function deleteMoodboard(index) {
-            projectsData[currentAdminProj].moodboard.splice(index, 1);
-            renderAdminMoodboard();
-        }
-
-        // Floor Plans
-        function renderAdminFloorPlans() {
-            const list = document.getElementById('adm_floorplan_list');
-            list.innerHTML = '';
-            projectsData[currentAdminProj].floorPlans.forEach((plan, index) => {
-                const item = document.createElement('div');
-                item.className = 'img-list-item';
-                item.innerHTML = `
-                    <img src="${plan.url}">
-                    <input type="text" value="${plan.label}" onchange="updateFloorPlanLabel(${index}, this.value)" placeholder="Tên mặt bằng...">
-                    <button class="btn-del" onclick="deleteFloorPlan(${index})">Xóa</button>
-                `;
-                list.appendChild(item);
-            });
-        }
-        function addNewFloorPlan() {
-            projectsData[currentAdminProj].floorPlans.push({ url: "https://via.placeholder.com/800x600?text=New+Floor+Plan", label: "Mặt bằng mới" });
-            renderAdminFloorPlans();
-        }
-        function deleteFloorPlan(index) {
-            projectsData[currentAdminProj].floorPlans.splice(index, 1);
-            renderAdminFloorPlans();
-        }
-        function updateFloorPlanLabel(index, val) {
-            projectsData[currentAdminProj].floorPlans[index].label = val;
-        }
-
-        // Renders (3D)
-        function renderAdminRenders() {
-            const list = document.getElementById('adm_render_spaces');
-            list.innerHTML = '';
-            const spaces = projectsData[currentAdminProj].renders3D;
-            
-            Object.keys(spaces).forEach(space => {
-                const spaceDiv = document.createElement('div');
-                spaceDiv.style.marginBottom = '15px';
-                spaceDiv.style.border = '1px solid #444';
-                spaceDiv.style.padding = '10px';
-                spaceDiv.style.borderRadius = '6px';
-                
-                let imgsHtml = '';
-                spaces[space].forEach((url, index) => {
-                    imgsHtml += `<div class="img-list-item"><img src="${url}"><span style="flex:1; font-size:12px;">Ảnh ${index+1}</span><button class="btn-del" onclick="deleteRenderImg('${space}', ${index})">Xóa</button></div>`;
-                });
-
-                spaceDiv.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <strong style="color:var(--accent-soft); font-size:13px;">${space}</strong>
-                        <button class="btn-del" style="background:transparent; border:1px solid #ff3b00;" onclick="deleteSpace('${space}')">Xóa không gian</button>
-                    </div>
-                    ${imgsHtml}
-                    <input type="file" id="upload_${space}" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'render', '${space}')">
-                    <button class="btn-add" style="width:100%;" onclick="document.getElementById('upload_${space}').click()">+ Thêm ảnh vào ${space}</button>
-                `;
-                list.appendChild(spaceDiv);
-            });
-        }
-        function addNewSpace() {
-            const name = prompt("Nhập tên không gian mới (VD: Phòng Ngủ):");
-            if (name && !projectsData[currentAdminProj].renders3D[name]) {
-                projectsData[currentAdminProj].renders3D[name] = [];
-                renderAdminRenders();
-            }
-        }
-        function deleteSpace(space) {
-            if(confirm(`Xóa toàn bộ không gian "${space}"?`)) {
-                delete projectsData[currentAdminProj].renders3D[space];
-                renderAdminRenders();
-            }
-        }
-        function deleteRenderImg(space, index) {
-            projectsData[currentAdminProj].renders3D[space].splice(index, 1);
-            renderAdminRenders();
-        }
-
-        function saveAdminData() {
-            const p = projectsData[currentAdminProj];
-            p.vi.title = document.getElementById('adm_title').value;
-            p.vi.cat = document.getElementById('adm_cat').value;
-            p.vi.client = document.getElementById('adm_client').value;
-            p.vi.year = document.getElementById('adm_year').value;
-            p.vi.role = document.getElementById('adm_role').value;
-            p.vi.soft = document.getElementById('adm_soft').value;
-            p.vi.context = document.getElementById('adm_context').value;
-            p.vi.solution = document.getElementById('adm_solution').value;
-            p.vi.concept = document.getElementById('adm_concept').value;
-            
-            // Đồng bộ tạm sang EN/ZH (có thể bỏ qua nếu chỉ cần VIE)
-            p.en = JSON.parse(JSON.stringify(p.vi));
-            p.zh = JSON.parse(JSON.stringify(p.vi));
-
-            saveDataToLocalStorage();
-            renderPortfolioGrid();
-            alert('Đã lưu thay đổi thành công! Dữ liệu được giữ lại khi tải lại trang.');
-        }
-
-
-        // --- LANGUAGE & THEME ---
-        function toggleTheme() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        }
-        function updateThemeIcon(theme) {
-            const sunIcon = document.getElementById('icon-sun');
-            const moonIcon = document.getElementById('icon-moon');
-            if (theme === 'light') { sunIcon.style.display = 'block'; moonIcon.style.display = 'none'; } 
-            else { sunIcon.style.display = 'none'; moonIcon.style.display = 'block'; }
-        }
-
-        let currentLang = 'vi';
-        const translations = { /* ... (giữ nguyên translations cũ) ... */ };
-        
-        // Lấy dict translations từ đoạn code trước
-        const dict = {
-            vi: { nav_home: "Trang chủ", nav_about: "Giới thiệu", nav_process: "Quy trình", nav_port: "Dự án", nav_contact: "Liên hệ", status_badge: "Sẵn sàng làm việc", hero_name: "Huỳnh Lương <br><span>Triệu Dĩ</span>", hero_title: "Interior Drafter / Designer", hero_desc: "Định hướng phát triển vững chắc trong lĩnh vực Thiết kế Nội thất, tập trung vào mảng <strong>Triển khai bản vẽ (ft out)</strong> mặt bằng và chi tiết. Sở hữu tư duy không gian tốt, sự tỉ mỉ trong kỹ thuật cùng khả năng ngoại ngữ.", btn_view_port: "Xem Portfolio", btn_view_cv: "Xem CV", btn_send_email: "Gửi Email", btn_view_detail: "Xem chi tiết", expert_level: "Trình độ chuyên gia", certified: "Chứng chỉ 2026", sec_about_title: "Về Bản Thân", card_profile: "Giới thiệu bản thân", profile_desc: "Mong muốn mang nền tảng thực tế từ quản lý sản xuất và kiến thức chuyên môn để tạo ra những bản vẽ chính xác, tối ưu. Tôi luôn tìm tòi, học hỏi để cập nhật những xu hướng thiết kế mới nhất, kết hợp hài hòa giữa công năng sử dụng và tính thẩm mỹ.", card_basic_info: "Thông tin cơ bản", location: "TP. Hồ Chí Minh", availability: "Sẵn sàng làm việc Full-time / Remote", card_soft_skills: "Kỹ năng phần mềm", card_lang: "Ngoại ngữ", lang_cn: "<strong>Tiếng Trung:</strong> HSK 5", lang_en: "<strong>Tiếng Anh:</strong> B1", card_soft_skills_2: "Kỹ năng mềm", soft_1: "▹ Tư duy không gian & Thẩm mỹ", soft_2: "▹ Tỉ mỉ, cẩn thận trong chi tiết", soft_3: "▹ Quản lý thời gian & Tiến độ", soft_4: "▹ Giao tiếp, thuyết trình tốt", sec_exp_title: "Kinh Nghiệm & Học Vấn", card_work_exp: "Kinh nghiệm làm việc", card_edu: "Học vấn", exp_1_title: "Nhân viên phiên dịch hiện trường", exp_1_comp: "Công ty TNHH Nhựa Việt Nam", exp_1_desc1: "Phiên dịch chỉ đạo kỹ thuật của chủ quản cho công nhân, đảm bảo truyền đạt chính xác thông tin.", exp_1_desc2: "Phụ giúp sắp xếp nhân lực và xử lý linh hoạt các vấn đề phát sinh tại hiện trường.", exp_2_title: "Quản lý chất lượng (QC)", exp_2_comp: "Công ty TNHH Công Nghệ Chenglin", exp_2_desc1: "Kiểm tra chất lượng sản phẩm, đảm bảo đúng thông số kỹ thuật.", exp_2_desc2: "Tổng hợp dữ liệu, phối hợp xử lý lỗi, giảm thiểu sai sót.", exp_3_title: "Giáo viên Tiếng Trung", exp_3_comp: "Trung tâm Hán Ngữ Đồng Tâm", exp_3_desc1: "Giảng dạy tiếng Trung cho học viên trình độ HSK1 - HSK3.", exp_3_desc2: "Soạn giáo án, thiết kế bài giảng và quản lý lớp học.", edu_1_sub: "Khóa học Thiết kế Nội thất (1 năm)", edu_1_desc1: "Đào tạo chuyên sâu từ tư duy thiết kế, phối cảnh 3D đến triển khai bản vẽ kỹ thuật (ft out).", edu_1_desc2: "Thực hành thành thạo bộ công cụ: AutoCAD, SketchUp, Vray, PTS, AI.", edu_2_title: "Đại học Thủ Dầu Một", edu_2_sub: "Ngôn ngữ Trung Quốc | GPA: 3.0/4.0", process_title: "Quy trình làm việc", process_1_title: "Lắng nghe", process_1_time: "1-3 ngày", process_1_desc: "Trò chuyện để hiểu mục tiêu, khách hàng và đối thủ. Chốt phạm vi, timeline và ngân sách.", process_2_title: "Phác thảo", process_2_time: "1 tuần", process_2_desc: "Đề xuất 2-3 hướng concept kèm moodboard để chọn hướng đi.", process_3_title: "Hoàn thiện", process_3_time: "1-3 tuần", process_3_desc: "Phát triển hướng đã chọn, ứng dụng lên các điểm chạm, chỉnh sửa theo góp ý.", process_4_title: "Bàn giao", process_4_time: "2 ngày", process_4_desc: "File in chuẩn, file gốc, guideline hoặc handoff cho dev.", sec_port_title: "Dự Án Tiêu Biểu", cta_title: "Sẵn sàng <br><span>hợp tác?</span>", cta_desc: "Tôi luôn tìm kiếm những cơ hội mới để phát triển và mang kiến thức, sự tỉ mỉ của mình vào những dự án thực tế. Hãy liên hệ ngay!", cta_call: "Gọi Cho Tôi", cta_email: "Gửi Email", form_title: "Hoặc để lại lời nhắn", form_name: "Họ và tên", form_email: "Email liên hệ", form_msg: "Lời nhắn", form_submit: "Gửi Lời Nhắn", modal_client_label: "Chủ nhà", modal_year_label: "Năm", modal_role_label: "Vai trò", modal_soft_label: "Phần mềm", modal_context_title: "Bối cảnh & Thử thách", modal_solution_title: "Phương án Triển khai", modal_concept_title: "Concept Thiết kế", modal_color_title: "Bảng màu", modal_moodboard_title: "Moodboard", modal_floorplan_title: "Triển khai bản vẽ mặt bằng", modal_3d_title: "Phối cảnh 3D", view_grid: "Lưới", view_slideshow: "Trình chiếu", footer_brand_desc: "Thiết kế không gian sống tối giản, tinh tế và tối ưu công năng.", footer_news_title: "Đăng ký nhận tin", footer_news_desc: "Nhận thông tin về các dự án mới và xu hướng thiết kế.", footer_news_placeholder: "Email của bạn...", footer_news_btn: "Gửi", footer_menu_1: "Liên kết" },
-            en: { /* ... copy từ code cũ ... */ },
-            zh: { /* ... copy từ code cũ ... */ }
-        };
-
-        function changeLanguage(lang, btnElement) {
-            currentLang = lang;
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                // Ưu tiên dịch từ dict tĩnh trước, nếu không có thì lấy từ data động
-                if (dict[lang] && dict[lang][key]) {
-                    el.innerHTML = dict[lang][key];
-                } else if (key.startsWith('proj_')) {
-                    // Xử lý riêng cho card dự án
-                    const match = key.match(/proj_(\d+)_(\w+)/);
-                    if (match) {
-                        const projIndex = match[1] - 1;
-                        const field = match[2];
-                        const projKey = Object.keys(projectsData)[projIndex];
-                        if(projectsData[projKey] && projectsData[projKey][lang]) {
-                            el.innerHTML = projectsData[projKey][lang][field];
-                        }
-                    }
-                }
-            });
-
-            // Dịch lại toàn bộ card
-            renderPortfolioGrid();
-
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[lang] && dict[lang][key]) el.placeholder = dict[lang][key];
-            });
-
-            if (currentProjectId !== null && modal.open) {
-                openProject(currentProjectId);
-            }
-        }
-
-        // --- MODAL LOGIC ---
-        const modal = document.getElementById('projectModal');
-        let currentProjectId = null;
-        let currentSlideIndex = 0;
-        let totalSlides = 0;
-
-        function openProject(projectId) {
-            currentProjectId = projectId;
-            const project = projectsData[projectId];
-            if(!project) return;
-            
-            const langData = project[currentLang] || project.vi;
-
-            document.getElementById('modalHeroImg').src = project.heroImg;
-            document.getElementById('modalCat').innerText = langData.cat;
-            document.getElementById('modalTitle').innerText = langData.title;
-            
-            document.getElementById('modalClient').innerText = langData.client;
-            document.getElementById('modalYear').innerText = langData.year;
-            document.getElementById('modalRole').innerText = langData.role;
-            document.getElementById('modalSoft').innerText = langData.soft;
-
-            document.getElementById('modalContext').innerText = langData.context;
-            document.getElementById('modalSolution').innerText = langData.solution;
-            document.getElementById('modalConcept').innerText = langData.concept;
-
-            // Color
-            const colorPaletteContainer = document.getElementById('modalColorPalette');
-            colorPaletteContainer.innerHTML = '';
-            project.colorPalette.forEach(hex => {
-                const swatch = document.createElement('div');
-                swatch.className = 'color-swatch';
-                swatch.innerHTML = `<div class="swatch-box" style="background-color: ${hex};"></div><div class="swatch-hex">${hex}</div>`;
-                colorPaletteContainer.appendChild(swatch);
-            });
-
-            // Moodboard
-            const moodboardContainer = document.getElementById('modalMoodboard');
-            moodboardContainer.innerHTML = '';
-            project.moodboard.forEach(url => {
-                const img = document.createElement('img');
-                img.src = url;
-                moodboardContainer.appendChild(img);
-            });
-
-            // Floor Plans
-            const floorPlanContainer = document.getElementById('modalFloorPlans');
-            const floorPlanDots = document.getElementById('modalFloorPlanDots');
-            floorPlanContainer.innerHTML = '';
-            floorPlanDots.innerHTML = '';
-            
-            project.floorPlans.forEach((plan, index) => {
-                const item = document.createElement('div');
-                item.className = 'slider-item';
-                item.innerHTML = `<img src="${plan.url}" loading="lazy" alt="${plan.label}">`;
-                floorPlanContainer.appendChild(item);
-
-                const dotBtn = document.createElement('button');
-                dotBtn.className = `dot-btn ${index === 0 ? 'active' : ''}`;
-                dotBtn.innerHTML = `<div class="dot-circle"></div><div class="dot-label">${plan.label}</div>`;
-                dotBtn.onclick = () => {
-                    item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                    document.querySelectorAll('.dot-btn').forEach(d => d.classList.remove('active'));
-                    dotBtn.classList.add('active');
-                };
-                floorPlanDots.appendChild(dotBtn);
-            });
-
-            // 3D Renders
-            const spaceTabsContainer = document.getElementById('modalSpaceTabs');
-            spaceTabsContainer.innerHTML = '';
-            const spaces = Object.keys(project.renders3D);
-            
-            spaces.forEach((space, index) => {
-                const tab = document.createElement('button');
-                tab.className = `space-tab ${index === 0 ? 'active' : ''}`;
-                tab.innerText = space;
-                tab.onclick = () => {
-                    document.querySelectorAll('.space-tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    render3DContent(project.renders3D[space]);
-                };
-                spaceTabsContainer.appendChild(tab);
-            });
-
-            if(spaces.length > 0) {
-                render3DContent(project.renders3D[spaces[0]]);
-            }
-            toggle3DView('grid', document.querySelector('.view-toggle .toggle-btn'));
-
-            modal.showModal();
-            modal.scrollTop = 0;
-        }
-
-        function render3DContent(imagesArray) {
-            const renderGrid = document.getElementById('renderGrid');
-            const renderSlideshow = document.getElementById('renderSlideshow');
-            renderGrid.innerHTML = '';
-            
-            const oldSlides = renderSlideshow.querySelectorAll('.slide-img');
-            oldSlides.forEach(el => el.remove());
-
-            totalSlides = imagesArray.length;
-            document.getElementById('slideCounter').innerText = `1 / ${totalSlides}`;
-            currentSlideIndex = 0;
-
-            imagesArray.forEach((url, index) => {
-                const gridImg = document.createElement('img');
-                gridImg.src = url;
-                renderGrid.appendChild(gridImg);
-
-                const slideImg = document.createElement('img');
-                slideImg.src = url;
-                slideImg.className = 'slide-img' + (index === 0 ? ' active' : '');
-                renderSlideshow.appendChild(slideImg);
-            });
-        }
-
-        function closeModal() { modal.close(); currentProjectId = null; }
-        function toggle3DView(viewType, btnElement) {
-            document.querySelectorAll('.view-toggle .toggle-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-            const grid = document.getElementById('renderGrid');
-            const slideshow = document.getElementById('renderSlideshow');
-            if (viewType === 'grid') { grid.classList.add('active'); slideshow.classList.remove('active'); } 
-            else { grid.classList.remove('active'); slideshow.classList.add('active'); }
-        }
-        function changeSlide(direction) {
-            const slides = document.querySelectorAll('.render-slideshow .slide-img');
-            if (slides.length === 0) return;
-            slides[currentSlideIndex].classList.remove('active');
-            currentSlideIndex += direction;
-            if (currentSlideIndex >= totalSlides) currentSlideIndex = 0;
-            if (currentSlideIndex < 0) currentSlideIndex = totalSlides - 1;
-            slides[currentSlideIndex].classList.add('active');
-            document.getElementById('slideCounter').innerText = `${currentSlideIndex + 1} / ${totalSlides}`;
-        }
-        
-        modal.addEventListener('click', (e) => {
-            const rect = modal.getBoundingClientRect();
-            const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
-            if (!isInDialog) closeModal();
+    } else {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) el.innerHTML = translations[lang][key];
         });
+    }
+    renderPortfolio();
+    if (document.getElementById('projectModal').open) openProject(currentProjectId);
+}
 
-        // --- CV MODAL ---
-        const cvModal = document.getElementById('cvModal');
-        function openCVModal() {
-            const template = document.getElementById('cv-template');
-            const clone = template.content.cloneNode(true);
-            const tempDiv = document.createElement('div');
-            tempDiv.appendChild(clone);
-            const cvHtmlString = tempDiv.innerHTML;
-            const blob = new Blob([cvHtmlString], {type: 'text/html'});
-            const url = URL.createObjectURL(blob);
-            document.getElementById('cvIframe').src = url;
-            cvModal.showModal();
+// Lưu bản gốc tiếng Việt để restore
+const originalI18n = {};
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        originalI18n[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+});
+
+// =============================
+// EDIT MODE
+// =============================
+function toggleEditMode() {
+    isEditMode = !isEditMode;
+    const selectors = [
+        '.hero-content h1', '.hero-content h2', '.hero-content p',
+        '.section-title', '.card-title', '.card > p', '.card ul li',
+        '.timeline-date', '.timeline-title', '.timeline-subtitle', '.timeline-desc li',
+        '.process-title', '.process-time', '.process-desc',
+        '.contact-info-side h2', '.contact-info-side p',
+        '.footer-brand p', '.footer-links h4', '.footer-news h4', '.footer-news p'
+    ];
+    document.querySelectorAll(selectors.join(',')).forEach(el => {
+        if (isEditMode) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+        } else {
+            el.removeAttribute('contenteditable');
         }
-        function closeCVModal() {
-            const iframe = document.getElementById('cvIframe');
-            iframe.src = 'about:blank';
-            cvModal.close();
-        }
-        cvModal.addEventListener('click', (e) => {
-            const rect = cvModal.getBoundingClientRect();
-            const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
-            if (!isInDialog) closeCVModal();
+    });
+    const btn = document.getElementById('toggleEditBtn');
+    btn.classList.toggle('active', isEditMode);
+    btn.innerHTML = isEditMode
+        ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><polyline points="20 6 9 17 4 12"></polyline></svg> Đang sửa (bấm tắt)'
+        : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Bật chế độ Sửa Text';
+}
+
+// =============================
+// CV MODAL
+// =============================
+function openCVModal() {
+    const tpl = document.getElementById('cv-template');
+    const iframe = document.getElementById('cvIframe');
+    iframe.srcdoc = tpl.innerHTML;
+    document.getElementById('cvModal').showModal();
+    iframe.onload = function() {
+        try {
+            const savedAvatar = localStorage.getItem('heroAvatarSrc');
+            if (savedAvatar) {
+                const cvDoc = iframe.contentDocument;
+                const cvAvatar = cvDoc.querySelector('.avatar-box img');
+                if (cvAvatar) cvAvatar.src = savedAvatar;
+            }
+        } catch(e) {}
+    };
+}
+function closeCVModal() {
+    document.getElementById('cvModal').close();
+}
+
+// =============================
+// SCROLL SPY
+// =============================
+function initScrollSpy() {
+    const sections = ['home', 'about', 'portfolio', 'contact'];
+    const links = document.querySelectorAll('.side-nav-minimal a');
+    window.addEventListener('scroll', () => {
+        let cur = 'home';
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= 200) cur = id;
         });
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    });
+}
 
-        // --- SCROLL LOGIC ---
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('active'); revealObserver.unobserve(entry.target); }
-            });
-        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.side-nav-minimal a');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - sectionHeight / 3)) current = section.getAttribute('id');
-            });
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) link.classList.add('active');
-            });
+// =============================
+// INIT
+// =============================
+document.addEventListener('DOMContentLoaded', () => {
+    renderPortfolio();
+    initScrollSpy();
+    updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+    restoreAvatar();
+    // Đảm bảo modal closed state sạch
+    document.querySelectorAll('dialog').forEach(d => {
+        d.addEventListener('click', e => {
+            if (e.target === d) d.close();
         });
-    </script>
-
-</body></html>
+    });
+});
+</script>
+</body>
+</html>
